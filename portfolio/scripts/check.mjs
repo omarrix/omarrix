@@ -43,7 +43,6 @@ if (scenes && scenes.info.imports.some((entry) => entry.kind === 'import-stateme
 
 // 3. Local references
 const html = await fs.readFile(path.join(src, 'index.html'), 'utf8');
-if (!html.includes('<!-- scenes-preload -->')) problems.push('index.html is missing the <!-- scenes-preload --> marker used by build.mjs.');
 for (const [, ref] of html.matchAll(/(?:src|href)="([^"#?]+)[^"]*"/g)) {
   if (/^(?:[a-z]+:|\/\/)/i.test(ref) || ref === 'app.js') continue;
   if (!(await available(ref))) problems.push('index.html references a missing file: ' + ref);

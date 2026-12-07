@@ -13,15 +13,8 @@ await fs.cp(src, out, { recursive: true, filter: (from) => path.relative(src, fr
 const { metafile } = await bundle({ outdir: out });
 const { outputs, scenes } = describe(metafile, out);
 if (!scenes) throw Error('The scenes chunk is missing from the bundle.');
-
-// Start downloading the 3D chunk while the HTML is still parsing, unless the browser has no WebGL 2 or the
-// visitor prefers reduced motion (neither ever loads it). The chunk name carries a content hash, so it is filled in here.
-const htmlFile = path.join(out, 'index.html');
-const html = await fs.readFile(htmlFile, 'utf8');
-const marker = '<!-- scenes-preload -->';
-if (!html.includes(marker)) throw Error('index.html is missing ' + marker);
-const preload = `<script>!window.WebGL2RenderingContext||matchMedia('(prefers-reduced-motion: reduce)').matches||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'modulepreload',href:${JSON.stringify(scenes.rel)}}))</script>`;
-await fs.writeFile(htmlFile, html.replace(marker, preload));
+// The 3D chunk is deliberately not preloaded from the HTML: on slow connections it competes with app.js for
+// bandwidth and delays the whole page. main.js requests it first thing instead.
 
 for (const output of outputs) {
   const data = await fs.readFile(path.join(root, output.file));
