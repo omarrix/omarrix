@@ -27,6 +27,11 @@ portfolio/
     styles.css        Responsive visual system and breakpoints
     app.js            Project data, galleries, carousel and contact interactions
     assets/           Original artwork, PDFs and video (restored by npm run assets)
+    fonts/            Self-hosted Geist, Instrument Serif italic and Readex Pro (Arabic)
+    og-image.png      1200×630 social share card (built from the site's own mark and fonts)
+    favicon.svg       Local copy of the brand favicon
+    apple-touch-icon.png
+    robots.txt, sitemap.xml
   scripts/
     sync-assets.mjs   Restore and verify original media
     build.mjs         Generate deployable static files
@@ -40,6 +45,10 @@ portfolio/
 ## Media preservation
 
 The source files and complete asset manifest are versioned here. Binary artwork is not yet committed; it is restored from the pinned prior Vercel deployment, with the existing production domain as fallback. A few older project cover images retain their original external URLs. For a fully independent archive, run `npm run assets` and commit the restored binary files; also archive the externally hosted legacy covers and brand logo separately. No account credentials or environment secrets are needed.
+
+## SEO and sharing
+
+The canonical URL, Open Graph tags, JSON-LD, `robots.txt` and `sitemap.xml` all point to the production domain `https://omar-portfolio-live.vercel.app/`. Update them together if a custom domain is added. Vercel preview deployments send `X-Robots-Tag: noindex`, so previews are not indexed; the share image only resolves once production serves `og-image.png`.
 
 ## Deployment
 

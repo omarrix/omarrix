@@ -276,3 +276,6 @@ figcaption{padding:10px 2px;font-size:13px;color:var(--muted)}
 @media(max-width:350px){.hero{min-height:690px}.hero-in{min-height:690px}.hero h1{font-size:40px}.ctas>span{flex-direction:column;align-items:stretch}.hero-fallback{top:34%;width:62vw}.loader-foot{font-size:12px}.loader-foot em{display:block;font-size:14px}}
 @media(hover:none),(pointer:coarse){body::after{animation:none;opacity:.022}.btn .t b,.btn:hover .t b{transform:none;text-shadow:none}.btn:hover::before{transform:translateY(101%)}.btn.solid:hover{color:#fff}.btn.line:hover{color:var(--ink)}.card:hover .pic img{transform:none}.hero-gl{touch-action:pan-y}.row-i:hover{padding-inline:0}}
 @media(prefers-reduced-motion:reduce){.hero{position:relative}.marquee-track{transform:none!important}.role-track{animation:none}.hero-fallback .fallback-mark{transform:none}.sheet{box-shadow:none}}
+/* Mobile menu: hold the page still behind the overlay. In-page link targets receive focus without an outline. */
+html.menu-open,html.menu-open body{overflow:hidden}#nav{overscroll-behavior:contain}
+section[tabindex="-1"]:focus{outline:none}
