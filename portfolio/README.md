@@ -43,6 +43,17 @@ The source files and complete asset manifest are versioned here. Binary artwork 
 
 ## Deployment
 
-This backup is intentionally isolated on the `portfolio-source` branch of the profile repository. It does not change the profile's `main` branch. For a dedicated repository, create a private repository named `portfolio`, copy this folder into its root, commit the media files, and connect that repository to the existing Vercel project. Until then, deploy only after reviewing the preview. For this branch's layout, set the Vercel root directory to `portfolio`; for a dedicated repository use the root directory. The configuration builds to `dist/`.
+Automatic deployments use the native Vercel GitHub integration (no personal access token or repository secrets needed). Configure the existing `omar-portfolio-live` project as follows:
+
+- Connected Git repository: `omarrix/omarrix`
+- Production branch (Settings → Environments → Production → Branch Tracking): `portfolio-source`
+- Root Directory: `portfolio`
+- Framework: Other
+- Build Command: `npm run check && npm run build`
+- Install Command: `echo No dependencies`
+- Output Directory: `dist`
+- Node.js: 24.x
+
+Pushes to `portfolio-source` trigger production deployments once the Git connection and branch tracking are enabled in Vercel. Branches named `portfolio-*` can be used for preview deployments. The profile's `main` branch remains separate. The build validates JavaScript syntax, restores and checks all 50 local media assets, and builds static files; a failed build must not replace the currently live site. Review the deployment status after pushing. A dedicated private portfolio repository can replace this temporary branch arrangement later.
 
 Portfolio artwork and branding remain the property of their respective owners. No open-source license is granted for the artwork by this backup.

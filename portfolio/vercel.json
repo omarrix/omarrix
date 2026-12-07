@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run check && npm run build",
   "installCommand": "echo No dependencies",
   "outputDirectory": "dist",
   "headers": [
@@ -13,5 +13,13 @@
         }
       ]
     }
-  ]
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "portfolio-source": true,
+      "portfolio-*": true
+    }
+  }
 }
