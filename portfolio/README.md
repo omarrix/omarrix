@@ -1,6 +1,6 @@
 # Omar El Hallak — Portfolio
 
-Responsive, interactive portfolio for graphic design and AI-assisted creative work. This is the source of the December 7, 2026 desktop/mobile refinement; the production site is not changed by this source backup.
+Responsive, interactive portfolio for graphic design and AI-assisted creative work. This branch contains the Claude-inspired 3D redesign imported from Omar's supplied archive and refined for responsive layouts, reduced motion, graceful WebGL fallbacks and navigation. The existing production branch is preserved until the redesign is approved.
 
 - Live site: https://omar-portfolio-live.vercel.app/
 - Responsive preview: https://omar-portfolio-live-69ym24yai-omarelhallak71-2994s-projects.vercel.app/
@@ -10,7 +10,7 @@ Responsive, interactive portfolio for graphic design and AI-assisted creative wo
 ## Getting started
 
 ```bash
-git clone --branch portfolio-source https://github.com/omarrix/omarrix.git
+git clone --branch portfolio-3d https://github.com/omarrix/omarrix.git
 cd omarrix/portfolio
 npm run check
 npm run dev
@@ -57,3 +57,7 @@ Automatic deployments use the native Vercel GitHub integration (no personal acce
 Pushes to `portfolio-source` trigger production deployments once the Git connection and branch tracking are enabled in Vercel. Branches named `portfolio-*` can be used for preview deployments. The profile's `main` branch remains separate. The build validates JavaScript syntax, restores and checks all 50 local media assets, and builds static files; a failed build must not replace the currently live site. Review the deployment status after pushing. A dedicated private portfolio repository can replace this temporary branch arrangement later.
 
 Portfolio artwork and branding remain the property of their respective owners. No open-source license is granted for the artwork by this backup.
+
+## 3D redesign preview
+
+The `portfolio-3d` branch uses the uploaded artifact’s original bundled Three.js implementation, original project case studies and font assets. The JavaScript bundle is intentionally retained intact apart from targeted stability and accessibility improvements. WebGL scenes lazy-load and have visual fallbacks when the device does not support WebGL or reduced motion is requested. The existing media manifest and build restoration pipeline are unchanged. Desktop and mobile fallback rendering and case-study navigation were smoke-tested locally; GPU rendering still requires real-device QA.
