@@ -1,0 +1,11 @@
+# Media and fonts are stored byte-for-byte: never apply line-ending conversion or diffs.
+*.webp  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.avif  binary
+*.gif   binary
+*.pdf   binary
+*.mp4   binary
+*.webm  binary
+*.woff2 binary
