@@ -53,6 +53,8 @@ A personalized savings-box concept combining visual design, product personalizat
 - [Brand identity handoff template](./resources/brand-identity-handoff-template.md) — a reusable framework for logo systems, color, typography, production exports and client delivery.
 - [Color contrast checker](./tools/color-contrast-checker/README.md) — an offline browser utility for evaluating WCAG color contrast thresholds.
 
+Feedback and practical improvements are welcome. Read the [contribution guide](./CONTRIBUTING.md) before opening an issue or pull request.
+
 ## ✧ What I’m Building Toward
 
 - Creating useful, thoughtfully designed digital products.
