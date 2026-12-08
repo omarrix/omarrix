@@ -1,8 +1,7 @@
 <div align="center">
   <img src="./banner.png" alt="Omar El-Hallak — Graphic Designer and AI Specialist" width="100%" />
   <br />
-  <b>Design · Artificial Intelligence · Digital Products</b>
-  <br /><br />
+<b>Brand Identity · UI/UX Design · Artificial Intelligence · Digital Products</b>  <br /><br />
   <a href="https://github.com/omarrix?tab=repositories">Explore GitHub</a> &nbsp;·&nbsp;
   <a href="https://study-studio.net/">Visit Study Studio</a>
 </div>
