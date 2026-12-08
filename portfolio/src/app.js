@@ -8,7 +8,7 @@ function applyTheme(theme,persist=false){
  themeButton.setAttribute('aria-label',pixel?'Switch to studio mode':'Switch to pixel mode');
  document.getElementById('theme-label').textContent=pixel?'Studio mode':'Pixel mode';
  document.getElementById('mode-indicator').textContent=pixel?'PIXEL EDITION // ON':'STUDIO EDITION';
- document.querySelector('meta[name="theme-color"]').content=pixel?'#171a27':'#f7f7f2';
+ document.querySelector('meta[name="theme-color"]').content=pixel?'#f54b9c':'#f7f7f2';
  if(persist){try{localStorage.setItem('omar-portfolio-theme',pixel?'pixel':'studio')}catch(e){}}
 }
 applyTheme(root.dataset.theme);
