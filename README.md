@@ -51,6 +51,7 @@ A personalized savings-box concept combining visual design, product personalizat
 
 - [Responsive UI/UX review checklist](./resources/responsive-ui-qa-checklist.md) — a practical pre-release guide for checking layouts, accessibility, forms and performance across devices.
 - [Brand identity handoff template](./resources/brand-identity-handoff-template.md) — a reusable framework for logo systems, color, typography, production exports and client delivery.
+- [Color contrast checker](./tools/color-contrast-checker/README.md) — an offline browser utility for evaluating WCAG color contrast thresholds.
 
 ## ✧ What I’m Building Toward
 

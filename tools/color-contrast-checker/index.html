@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Contrast Checker | omarrix</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#475569;--line:#cbd5e1;--accent:#5135a7;--paper:#f4f5f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.55}
+main{max-width:880px;margin:auto;padding:clamp(16px,4vw,48px)}
+header{margin-bottom:24px}
+.eyebrow{font-weight:700;letter-spacing:.12em;font-size:.78rem;color:var(--accent)}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.12;margin:8px 0}
+h2{font-size:1.2rem;margin:0 0 12px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,24px);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:block;font-weight:650;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;border:1px solid #64748b;padding:10px 12px;border-radius:8px;min-height:44px}
+input[type=color]{width:100%;height:44px;padding:3px;border:1px solid #64748b;border-radius:8px;background:white;margin-top:8px;cursor:pointer}
+button{font:inherit;font-weight:650;border:1px solid var(--accent);border-radius:8px;padding:10px 16px;min-height:44px;background:var(--accent);color:white;cursor:pointer}
+button.secondary{background:white;color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+:focus-visible{outline:3px solid #1370ce;outline-offset:3px}
+.preview{border:1px solid var(--line);border-radius:12px;padding:24px;overflow-wrap:anywhere;margin-top:12px}
+.preview strong{font-size:1.5rem}
+.ratio{font-size:clamp(2rem,6vw,3.2rem);font-weight:750;margin:0;font-variant-numeric:tabular-nums}
+.results{list-style:none;padding:0;margin:12px 0 0}
+.results li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
+.badge{font-weight:700}
+.pass{color:#14632b}.fail{color:#a02020}
+.error{color:#a02020;font-weight:600;min-height:1.6em}
+a{color:var(--accent)}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.results li{align-items:start}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">OMARRIX / DESIGN UTILITIES</p>
+<h1>Color contrast checker</h1>
+<p class="muted">Evaluate opaque sRGB text and background colors against WCAG contrast thresholds. All calculations stay in your browser.</p>
+</header>
+<section class="card" aria-labelledby="colors-title">
+<h2 id="colors-title">01 / Choose colors</h2>
+<form id="colors" novalidate>
+<div class="grid">
+<div>
+<label for="foreground">Foreground hex</label>
+<input id="foreground" type="text" value="#172033" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="hex-help error">
+<label for="foreground-picker">Pick foreground color</label>
+<input id="foreground-picker" type="color" value="#172033">
+</div>
+<div>
+<label for="background">Background hex</label>
+<input id="background" type="text" value="#FFFFFF" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="hex-help error">
+<label for="background-picker">Pick background color</label>
+<input id="background-picker" type="color" value="#ffffff">
+</div>
+</div>
+<p id="hex-help" class="muted">Enter 3- or 6-digit hex values, with or without #.</p>
+<p id="error" class="error" role="status"></p>
+<div class="actions"><button type="submit">Check contrast</button><button id="swap" type="button" class="secondary">Swap colors</button><button id="reset" type="button" class="secondary">Reset</button></div>
+</form>
+</section>
+<section class="card" aria-labelledby="preview-title">
+<h2 id="preview-title">02 / Preview</h2>
+<div id="preview" class="preview"><strong>Design with purpose.</strong><p>Readable interfaces make digital experiences more usable.</p></div>
+<p class="muted">The preview intentionally uses your selected colors; a failing combination may be difficult to read.</p>
+</section>
+<section class="card" aria-labelledby="results-title">
+<h2 id="results-title">03 / Contrast results</h2>
+<div id="result-announcement" role="status" aria-live="polite" aria-atomic="true">
+<p class="ratio" id="ratio">—</p>
+<ul class="results" id="results"></ul>
+</div>
+<p class="muted">Large text means at least 18 pt regular or 14 pt bold (approximately 24 CSS px or 18.67 CSS px respectively). Thresholds are evaluated before rounding. A ratio near a threshold can appear rounded to that threshold while still failing.</p>
+<p class="muted">For applicable non-text UI components and graphical objects, the AA threshold is 3:1 against adjacent colors. This tool is not a complete accessibility audit; gradients, transparency, images and contextual exceptions require additional evaluation.</p>
+<p><a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">WCAG 2.2 contrast guidance</a></p>
+</section>
+<footer class="muted">A browser-based design utility from <a href="https://github.com/omarrix">omarrix</a>.</footer>
+</main>
+<script>
+function normalizeHex(value) {
+  const hex=value.trim().replace(/^#/,"");
+  if(!/^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex))return null;
+  return "#"+(hex.length===3?hex.split("").map(c=>c+c).join(""):hex).toUpperCase();
+}
+function luminance(hex){
+  const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+  const [r,g,b]=rgb.map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);
+  return 0.2126*r+0.7152*g+0.0722*b;
+}
+function contrast(a,b){
+  const x=luminance(a),y=luminance(b);
+  return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);
+}
+const $=id=>document.getElementById(id);
+const fg=$("foreground"), bg=$("background"), fp=$("foreground-picker"), bp=$("background-picker");
+const thresholds=[["AA / Normal text",4.5],["AA / Large text",3],["AAA / Normal text",7],["AAA / Large text",4.5],["AA / Applicable non-text",3]];
+function render(){
+ const a=normalizeHex(fg.value),b=normalizeHex(bg.value);
+ fg.setAttribute("aria-invalid",String(!a));bg.setAttribute("aria-invalid",String(!b));
+ $("error").textContent=!a||!b?"Enter a valid 3- or 6-digit hex color in each field.":"";
+ if(a)fp.value=a.toLowerCase();
+ if(b)bp.value=b.toLowerCase();
+ $("results").replaceChildren();
+ if(!a||!b){$("ratio").textContent="—";$("preview").style.color="";$("preview").style.backgroundColor="";return;}
+ $("preview").style.color=a;$("preview").style.backgroundColor=b;
+ const ratio=contrast(a,b);
+ $("ratio").textContent=ratio.toFixed(2)+":1";
+ for(const [label,min] of thresholds){
+  const li=document.createElement("li"),name=document.createElement("span"),status=document.createElement("span");
+  name.textContent=label+" ("+min+":1)";
+  status.className="badge "+(ratio>=min?"pass":"fail");status.textContent=ratio>=min?"Pass":"Fail";
+  li.append(name,status);$("results").append(li);
+ }
+}
+$("colors").addEventListener("submit",event=>{event.preventDefault();render();});
+for(const input of [fg,bg])input.addEventListener("change",render);
+fp.addEventListener("input",()=>{fg.value=fp.value.toUpperCase();render();});
+bp.addEventListener("input",()=>{bg.value=bp.value.toUpperCase();render();});
+$("swap").addEventListener("click",()=>{[fg.value,bg.value]=[bg.value,fg.value];render();});
+$("reset").addEventListener("click",()=>{fg.value="#172033";bg.value="#FFFFFF";render();});
+render();
+</script>
+</body>
+</html>
