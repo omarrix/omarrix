@@ -1,0 +1,58 @@
+
+/* Cinematic motion layer: decorative, bounded, and optional. */
+:root{--glow-a:#b8ef6b;--glow-b:#b9b3f2;--glow-c:#f7e6a0;--glow-ink:#6d9727;--glow-contact:#b9ec67;--motion-ease:cubic-bezier(.2,.75,.2,1)}
+html[data-theme=pixel]{--glow-a:#f54b9c;--glow-b:#9ae767;--glow-c:#ffdf53;--glow-ink:#df3383;--glow-contact:#f54b9c}
+html[data-theme=sticker]{--glow-a:#8f85f4;--glow-b:#f8b0d8;--glow-c:#d6f879;--glow-ink:#5654eb;--glow-contact:#8278f3}
+.hero{position:relative;isolation:isolate}
+.hero-main,.hero-bottom{position:relative;z-index:1}
+.motion-field,.stage-aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.motion-field{border-radius:inherit;opacity:.8}
+.motion-field i,.stage-aurora i{position:absolute;display:block;pointer-events:none;border-radius:50%;will-change:transform}
+.motion-field i:first-child{width:clamp(210px,44vw,660px);height:clamp(210px,44vw,660px);top:-25%;right:-12%;background:radial-gradient(circle,var(--glow-a) 0%,transparent 70%);opacity:.28;animation:ambient-drift 18s ease-in-out infinite alternate}
+.motion-field i:last-child{width:clamp(170px,35vw,510px);height:clamp(170px,35vw,510px);bottom:-27%;left:-10%;background:radial-gradient(circle,var(--glow-b) 0%,transparent 70%);opacity:.23;animation:ambient-drift 22s -8s ease-in-out infinite alternate-reverse}
+.stage-aurora i:first-child{width:83%;height:110%;top:-35%;left:-18%;background:radial-gradient(ellipse at center,#ffffffda 0%,var(--glow-a) 22%,transparent 67%);opacity:.44;animation:stage-drift 11s ease-in-out infinite alternate}
+.stage-aurora i:last-child{width:72%;height:85%;bottom:-37%;right:-12%;background:radial-gradient(ellipse at center,var(--glow-b) 0%,var(--glow-c) 18%,transparent 65%);opacity:.48;animation:stage-drift 13s -4s ease-in-out infinite alternate-reverse}
+html[data-theme=pixel] .stage-aurora{opacity:.65}html[data-theme=sticker] .stage-aurora{opacity:.9}
+@keyframes ambient-drift{from{transform:translate3d(-10%,0,0) scale(.94)}to{transform:translate3d(15%,15%,0) scale(1.18)}}
+@keyframes stage-drift{from{transform:translate3d(-12%,0,0) scale(.92)}to{transform:translate3d(31%,18%,0) scale(1.16)}}
+html[data-motion=on] .hero-kicker i,html[data-motion=on] .archive-head i{animation:signal-glow 3.6s ease-in-out infinite}
+@keyframes signal-glow{0%,100%{box-shadow:0 0 0 0 #0000}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--glow-a) 36%,transparent),0 0 15px var(--glow-a)}}
+html[data-motion=on] .hero .primary{position:relative;isolation:isolate;overflow:hidden}
+html[data-motion=on] .hero .primary::after{content:"";position:absolute;inset:-40% auto -40% -45%;width:33%;background:linear-gradient(90deg,transparent,#ffffffb0,transparent);transform:skewX(-18deg);pointer-events:none;animation:button-sheen 8s 1.5s ease-in-out infinite;z-index:-1}
+@keyframes button-sheen{0%,53%{translate:0 0;opacity:0}58%{opacity:.75}78%{translate:480% 0;opacity:.6}80%,100%{translate:480% 0;opacity:0}}
+.contact{position:relative;isolation:isolate;overflow:hidden}
+.contact::before{content:"";position:absolute;width:min(65vw,660px);aspect-ratio:1;left:-13%;bottom:-70%;background:radial-gradient(circle,var(--glow-contact) 0%,transparent 66%);opacity:.16;pointer-events:none;z-index:-1;animation:ambient-drift 20s ease-in-out infinite alternate-reverse}
+html[data-theme=pixel] .contact::before{opacity:.12}
+.hero-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.motion-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font:600 10px var(--mono);white-space:nowrap}
+.motion-toggle:hover{background:var(--panel)}.motion-toggle:disabled{opacity:.7;cursor:default}
+.motion-indicator{width:8px;height:8px;border-radius:50%;background:#438a36;box-shadow:0 0 10px #81d953}
+html[data-motion=off] .motion-indicator{background:#777;box-shadow:none}
+html[data-theme=pixel] .motion-toggle{border:2px solid #111;border-radius:0}
+html[data-theme=sticker] .motion-toggle{border-color:#171717;border-radius:7px}
+#scroll-progress{position:fixed;z-index:60;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--glow-a),var(--glow-ink),var(--glow-b));transform:scaleX(0);transform-origin:left;pointer-events:none;box-shadow:0 0 9px var(--glow-a)}
+#theme-wipe{position:fixed;inset:0;z-index:59;pointer-events:none;opacity:0;overflow:hidden;visibility:hidden}
+#theme-wipe::before{content:"";position:absolute;inset:-35% -100%;background:linear-gradient(106deg,transparent 34%,color-mix(in srgb,var(--glow-a) 35%,transparent) 47%,#ffffff52 50%,color-mix(in srgb,var(--glow-b) 36%,transparent) 53%,transparent 66%);transform:translate3d(-40%,0,0)}
+html[data-theme=pixel] #theme-wipe::before{background:repeating-linear-gradient(90deg,#f54b9c55 0 9px,#ffffff34 9px 18px,#9ae76744 18px 27px);inset:0;width:24%;transform:translate3d(-105%,0,0)}
+#theme-wipe.is-wiping{visibility:visible;animation:wipe-opacity .68s var(--motion-ease) both}
+#theme-wipe.is-wiping::before{animation:wipe-sweep .68s var(--motion-ease) both}
+html[data-theme=pixel] #theme-wipe.is-wiping::before{animation:pixel-sweep .5s steps(15,end) both}
+@keyframes wipe-opacity{0%,100%{opacity:0}30%,65%{opacity:.85}}
+@keyframes wipe-sweep{from{transform:translate3d(-40%,0,0)}to{transform:translate3d(40%,0,0)}}
+@keyframes pixel-sweep{from{transform:translate3d(-105%,0,0)}to{transform:translate3d(550%,0,0)}}
+html[data-motion=on] .motion-arrive{animation:arrive .62s var(--motion-ease) both;animation-delay:var(--entry-delay,0ms)}
+html[data-motion=on][data-theme=pixel] .motion-arrive{animation:pixel-arrive .42s steps(7,end) both;animation-delay:var(--entry-delay,0ms)}
+html[data-motion=on][data-theme=sticker] .motion-arrive{animation:sticker-arrive .65s var(--motion-ease) both;animation-delay:var(--entry-delay,0ms)}
+@keyframes arrive{from{opacity:.62;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes pixel-arrive{from{opacity:.7;transform:translate3d(0,13px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes sticker-arrive{0%{opacity:.65;transform:translate3d(0,16px,0) scale(.975) rotate(-.5deg)}65%{opacity:1;transform:translate3d(0,-2px,0) scale(1.004) rotate(.1deg)}100%{opacity:1;transform:none}}
+html[data-motion=on] dialog[open]{animation:gallery-in .34s var(--motion-ease) both}
+html[data-motion=on] dialog[open]::backdrop{animation:backdrop-in .3s ease both}
+@keyframes gallery-in{from{opacity:0;transform:translateY(18px) scale(.984)}to{opacity:1;transform:none}}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+@media(hover:hover) and (pointer:fine){html[data-motion=on] .project:hover .visual,html[data-motion=on] .lab-card:focus-within .lab-demo{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--glow-a) 75%,transparent)}}
+@media(max-width:760px){.hero-controls{gap:5px;flex-wrap:wrap}.motion-toggle{min-height:44px;padding:7px 8px;font-size:9px}.motion-field i:first-child{top:-3%;right:-45%}.motion-field i:last-child{bottom:-9%;left:-35%}.motion-field{opacity:.6}.stage-aurora i:first-child{opacity:.32}.hero-bottom{flex-wrap:wrap;gap:3px 8px}.hero-bottom>a{flex-shrink:0}.hero-controls>#mode-indicator{font-size:8px}.contact::before{bottom:-25%}}
+@media(max-width:400px){.hero-controls>#mode-indicator{display:none}}
+html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important}
+html[data-motion=off] .motion-arrive{opacity:1;transform:none}html[data-motion=off] #theme-wipe,html[data-motion=off] #scroll-progress{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important}#theme-wipe,#scroll-progress{display:none!important}}

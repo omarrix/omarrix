@@ -3,12 +3,12 @@ const A='assets/';
 const root=document.documentElement,themeButtons=[...document.querySelectorAll('[data-style]')];
 const themeInfo={studio:{indicator:'STUDIO EDITION',color:'#f7f7f2'},pixel:{indicator:'PIXEL EDITION',color:'#f54b9c'},sticker:{indicator:'STICKER EDITION',color:'#f5efe2'}};
 function applyTheme(theme,persist=false){
- const mode=Object.hasOwn(themeInfo,theme)?theme:'studio';
+ const mode=Object.hasOwn(themeInfo,theme)?theme:'studio';const previous=root.dataset.theme;
  root.dataset.theme=mode;
  themeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.style===mode)));
  document.getElementById('mode-indicator').textContent=themeInfo[mode].indicator;
  document.querySelector('meta[name="theme-color"]').content=themeInfo[mode].color;
- if(persist){try{localStorage.setItem('omar-portfolio-theme',mode)}catch(e){}}
+ if(persist){try{localStorage.setItem('omar-portfolio-theme',mode)}catch(e){}if(previous!==mode)document.dispatchEvent(new CustomEvent('portfolio:theme',{detail:{mode,previous}}));}
 }
 applyTheme(root.dataset.theme);
 themeButtons.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.style,true)));
