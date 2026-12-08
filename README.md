@@ -47,6 +47,10 @@ A digital tutoring platform designed to connect students with tutors through aca
 
 A personalized savings-box concept combining visual design, product personalization and goal tracking.
 
+## ✦ Design & Development Resources
+
+- [Responsive UI/UX review checklist](./resources/responsive-ui-qa-checklist.md) — a practical pre-release guide for checking layouts, accessibility, forms and performance across devices.
+
 ## ✧ What I’m Building Toward
 
 - Creating useful, thoughtfully designed digital products.
