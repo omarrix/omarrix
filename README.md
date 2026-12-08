@@ -50,6 +50,7 @@ A personalized savings-box concept combining visual design, product personalizat
 ## ✦ Design & Development Resources
 
 - [Responsive UI/UX review checklist](./resources/responsive-ui-qa-checklist.md) — a practical pre-release guide for checking layouts, accessibility, forms and performance across devices.
+- [Brand identity handoff template](./resources/brand-identity-handoff-template.md) — a reusable framework for logo systems, color, typography, production exports and client delivery.
 
 ## ✧ What I’m Building Toward
 
