@@ -1,18 +1,17 @@
 'use strict';
 const A='assets/';
-const root=document.documentElement,themeButton=document.getElementById('theme-toggle');
+const root=document.documentElement,themeButtons=[...document.querySelectorAll('[data-style]')];
+const themeInfo={studio:{indicator:'STUDIO EDITION',color:'#f7f7f2'},pixel:{indicator:'PIXEL EDITION',color:'#f54b9c'},sticker:{indicator:'STICKER EDITION',color:'#f5efe2'}};
 function applyTheme(theme,persist=false){
- const pixel=theme==='pixel';
- root.dataset.theme=pixel?'pixel':'studio';
- themeButton.setAttribute('aria-pressed',String(pixel));
- themeButton.setAttribute('aria-label',pixel?'Switch to studio mode':'Switch to pixel mode');
- document.getElementById('theme-label').textContent=pixel?'Studio mode':'Pixel mode';
- document.getElementById('mode-indicator').textContent=pixel?'PIXEL EDITION // ON':'STUDIO EDITION';
- document.querySelector('meta[name="theme-color"]').content=pixel?'#f54b9c':'#f7f7f2';
- if(persist){try{localStorage.setItem('omar-portfolio-theme',pixel?'pixel':'studio')}catch(e){}}
+ const mode=Object.hasOwn(themeInfo,theme)?theme:'studio';
+ root.dataset.theme=mode;
+ themeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.style===mode)));
+ document.getElementById('mode-indicator').textContent=themeInfo[mode].indicator;
+ document.querySelector('meta[name="theme-color"]').content=themeInfo[mode].color;
+ if(persist){try{localStorage.setItem('omar-portfolio-theme',mode)}catch(e){}}
 }
 applyTheme(root.dataset.theme);
-themeButton.addEventListener('click',()=>applyTheme(root.dataset.theme==='pixel'?'studio':'pixel',true));
+themeButtons.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.style,true)));
 
 const pageSeries=(name,count)=>Array.from({length:count},(_,i)=>({src:A+name+'-page-'+String(i+1).padStart(2,'0')+'.webp',label:'Presentation · '+String(i+1).padStart(2,'0')}));
 const shots=(name,views)=>views.map(v=>({src:A+name+'-'+v+'.webp',label:v[0].toUpperCase()+v.slice(1)+' view'}));
