@@ -25,6 +25,10 @@ The checker converts sRGB channels to linear light, computes relative luminance 
 
 See [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for definitions, applicability and exceptions.
 
+## Automated regression checks
+
+Run `node tools/color-contrast-checker/test.cjs` from the repository root using Node.js. No dependencies are required. The checks exercise the actual inline script using a small DOM test double, including color calculations, validation, threshold decisions and control event wiring. These are not real browser or screen-reader tests.
+
 ## Manual verification
 
 | Foreground | Background | Expected |
