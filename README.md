@@ -1,7 +1,9 @@
 <div align="center">
   <img src="./banner.png" alt="Omar El-Hallak — Graphic Designer and AI Specialist" width="100%" />
   <br />
-<b>Brand Identity · UI/UX Design · Artificial Intelligence · Digital Products</b>  <br /><br />
+  <b>Brand Identity · UI/UX Design · Artificial Intelligence · Digital Products</b>
+  <br /><br />
+  <a href="https://omar-portfolio-live.vercel.app/">View Portfolio</a> &nbsp;·&nbsp;
   <a href="https://github.com/omarrix?tab=repositories">Explore GitHub</a> &nbsp;·&nbsp;
   <a href="https://study-studio.net/">Visit Study Studio</a>
 </div>
@@ -20,9 +22,13 @@ My work spans brand identity, AI-assisted creative workflows, UI/UX design and w
 
 <img src="./creative-tools.png" alt="Adobe Illustrator, UI/UX, AI workflows, brand design" width="100%" />
 
+Brand identity, Adobe Illustrator, UI/UX design and AI-assisted creative workflows.
+
 **Technologies used in my web projects**
 
 <img src="./web-stack.png" alt="TypeScript, Next.js, React, Supabase, Tailwind CSS" width="100%" />
+
+TypeScript, Next.js, React, Supabase and Tailwind CSS.
 
 ## ◇ Featured Projects
 
