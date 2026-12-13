@@ -94,3 +94,11 @@ html.quick-nav-visible footer{padding-bottom:100px}
 @media(max-width:480px){.game-top{gap:7px 8px;padding:9px 10px}.game-brand{gap:6px}.game-brand small{font-size:7px}.game-brand h2{font-size:21px}.game-logo{width:34px;height:34px}.game-logo .ui-icon{width:21px;height:21px}.game-top-actions{gap:4px}.game-top-button{min-width:44px;padding:7px 8px}.game-top-button span{display:none}.game-top-button.game-exit span{display:block;font-size:11px}.game-top-button.game-exit .ui-icon{width:17px;height:17px}.game-top-button.game-exit{gap:4px}.game-top-button#game-reset{width:44px}.game-welcome{max-width:calc(100% - 115px);padding:8px}.game-welcome small{line-height:1.25}.game-nearby-label>.ui-icon{width:13px;height:13px}.game-bottom{gap:6px}.game-dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}.game-actions{gap:5px;flex-wrap:nowrap}.game-actions button{padding:8px 9px;min-height:46px;gap:4px;font-size:11px}.game-actions .ui-icon{width:17px;height:17px}}
 @media(max-width:350px){.game-brand small{display:none}.game-logo{width:30px;height:30px}.game-brand h2{font-size:19px}.game-top-actions{gap:3px}.game-top-button.game-exit span{display:none}.game-actions button{padding:8px 7px}.game-actions .ui-icon{width:15px;height:15px}.game-welcome small{display:none}}
 @media(prefers-reduced-motion:reduce){.game-progress-rail span{transition:none!important}}
+
+/* Isolate the floating dock from the legacy header navigation styles. */
+#quick-nav{top:auto;right:auto;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;min-height:64px}
+#quick-nav a,#quick-nav button{min-width:44px;min-height:52px;position:relative;flex-shrink:0}
+#quick-nav a+a{border-top-color:transparent}
+#quick-nav a[aria-current=location]::after{display:none}
+@media(max-width:420px){#quick-nav{justify-content:space-between}#quick-nav a,#quick-nav button{flex:1 1 0;min-width:44px;max-width:none}}
+#game-viewport:has(#game-map-panel:not([hidden])){touch-action:pan-y}
