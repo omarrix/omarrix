@@ -107,3 +107,7 @@ html.quick-nav-visible footer{padding-bottom:100px}
 .tool-glyph.tool-gpt{background:#fffdf8;color:#0d0d0d;border:1px solid #d5d0c7}
 .tool-glyph.tool-gpt>svg{display:block;width:75%;height:75%;flex:none}
 html[data-theme=studio] .hero-tool .tool-gpt{background:#fffdf8;border-color:#fffdf8;box-shadow:inset 0 2px 2px #fff,0 5px 0 #0b0b0b,0 15px 36px #0008,0 0 30px #ba87d323}
+
+/* Claude brand symbol: Simple Icons, icons/claude.svg (Claude trademark of Anthropic). */
+.tool-glyph.tool-claude{background:#FAF9F5;border:1px solid #d5d0c7;color:#D97757}
+.tool-glyph.tool-claude>svg{display:block;width:68%;height:68%;flex:none}
