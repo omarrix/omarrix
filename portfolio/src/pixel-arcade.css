@@ -1,0 +1,114 @@
+
+/* Pixel arcade: bold retro color, original arcade illustrations, real portfolio work. */
+.arcade-title,.arcade-decor,.arcade-panel,.arcade-work-title{display:none}
+html[data-theme=pixel]{color-scheme:light;--paper:#fff0a2;--surface:#fffdf0;--ink:#26112c;--muted:#5b3447;--line:#26112c;--accent:#ff2c96;--accent-ink:#26112c;--dark:#6508ad;--dark-text:#fffdf0;--dark-muted:#f7dff9;--panel:#ffe567;--radius:12px;--shadow:4px 4px 0 #26112c;--sans:"Bricolage Grotesque","Arial Black",Arial,sans-serif;--arcade-yellow:#ffdb1c;--arcade-purple:#6909b9;--arcade-pink:#ed0a99;--arcade-green:#91cc30;--arcade-ink:#26112c;--glow-a:#ff4ab3;--glow-b:#f1ff74;--glow-c:#ffe78b;--glow-ink:#7604c1;--glow-contact:#ffc72e}
+html[data-theme=pixel] body{background-color:#ed0a99;background-image:repeating-linear-gradient(145deg,#ff65bf17 0 52px,transparent 52px 150px);background-size:auto;color:var(--ink)}
+html[data-theme=pixel] main{max-width:1530px;margin:clamp(10px,2.8vw,40px) auto 0;padding:0 clamp(10px,3.5vw,50px)}
+html[data-theme=pixel] .hero{--gutter:clamp(18px,4.4vw,65px);background-color:var(--arcade-yellow);background-image:linear-gradient(#684a171b 1px,transparent 1px),linear-gradient(90deg,#684a171b 1px,transparent 1px);background-size:54px 54px;border:3px solid var(--ink);border-radius:4px;box-shadow:7px 8px 0 var(--ink);padding:0 var(--gutter)}
+html[data-theme=pixel] .motion-field{opacity:.32}html[data-theme=pixel] .hero-copy::before{display:none}
+html[data-theme=pixel] header{border-bottom:1.5px solid #8a672b8a;min-height:77px;gap:clamp(10px,1.5vw,23px)}
+html[data-theme=pixel] .brand{font-family:var(--sans);font-weight:800;font-size:18px;letter-spacing:-.06em;color:var(--ink)}
+html[data-theme=pixel] .brand-mark{background:#ff2b99;color:#fff6e9;border:2px solid var(--ink);border-radius:12px;box-shadow:2px 3px 0 var(--ink)}html[data-theme=pixel] .brand-mark span{color:#a9ef4b}
+html[data-theme=pixel] .brand small{color:#63334d}
+html[data-theme=pixel] header nav a{color:var(--ink);font-size:13px;font-weight:750}
+html[data-theme=pixel] header nav a[aria-current=location]::after{background:#6a0fba}
+html[data-theme=pixel] .theme-switch{background:#ffe86d;border:2px solid var(--ink);border-radius:10px;box-shadow:2px 3px 0 var(--ink);padding:3px}
+html[data-theme=pixel] .style-option{border-radius:7px;color:var(--ink);font-weight:750}
+html[data-theme=pixel] .style-option[aria-pressed=true]{background:var(--arcade-purple);color:#fff;border:1px solid var(--ink)}
+html[data-theme=pixel] .top-cta{border-radius:8px;background:var(--arcade-purple);color:#fff;border:2px solid var(--ink);box-shadow:2px 3px 0 var(--ink)}
+html[data-theme=pixel] #menu{background:#ff2b99;color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 var(--ink)}
+html[data-theme=pixel] header nav.open{background:#fff4a7;border:2px solid var(--ink);border-radius:10px;box-shadow:4px 5px 0 var(--ink)}
+html[data-theme=pixel] .hero-main{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;min-height:0}
+html[data-theme=pixel] .hero-copy{padding:clamp(32px,4.5vw,65px) 0 clamp(28px,4vw,46px);position:relative;isolation:isolate;text-align:center}
+html[data-theme=pixel] .pixel-scene,html[data-theme=pixel] .pixel-title,html[data-theme=pixel] .hero-work{display:none}
+html[data-theme=pixel] .arcade-decor{display:block;position:absolute;inset:0;pointer-events:none;z-index:1}
+.arcade-art{position:absolute;display:block;line-height:0;transform:rotate(var(--art-angle,0deg));filter:drop-shadow(4px 5px 0 #35112b24);animation:arcade-float 4.6s ease-in-out infinite}
+.arcade-art svg{width:100%;height:auto;overflow:visible}
+.arcade-controller{width:clamp(110px,17.3vw,235px);top:24%;left:1%;--art-angle:-10deg;animation-delay:-1.2s;z-index:2}
+.arcade-handheld{width:clamp(75px,10vw,140px);top:14%;right:3%;--art-angle:9deg;animation-delay:-2.1s}
+.arcade-cartridge{width:clamp(67px,10vw,135px);bottom:17%;right:5%;--art-angle:-8deg;animation-delay:-3s}
+.arcade-star{width:clamp(48px,6vw,86px);bottom:17%;left:10%;--art-angle:8deg;animation-delay:-.7s}
+.arcade-spark{display:block;position:absolute;width:25px;height:25px;background:#8a1cce;clip-path:polygon(42% 0,58% 0,58% 34%,66% 42%,100% 42%,100% 58%,66% 58%,58% 66%,58% 100%,42% 100%,42% 66%,34% 58%,0 58%,0 42%,34% 42%,42% 34%)}
+.spark-a{left:22%;top:16%;background:#ff3396;transform:rotate(12deg)}.spark-b{right:20%;top:41%;background:#8a1cce;transform:rotate(12deg)}.spark-c{left:3%;bottom:11%;width:17px;height:17px;background:#3c9c30}
+.arcade-orbit-label{position:absolute;right:10%;bottom:2%;width:78px;height:78px;display:grid;place-content:center;text-align:center;border-radius:50%;border:2px solid var(--arcade-ink);background:#ff2b99;color:#fff5bc;box-shadow:3px 4px 0 var(--arcade-ink);font:800 9px/1.2 var(--mono);letter-spacing:.02em;transform:rotate(12deg)}
+@keyframes arcade-float{0%,100%{transform:translateY(0) rotate(var(--art-angle,0deg))}50%{transform:translateY(-7px) rotate(calc(var(--art-angle,0deg) + 3deg))}}
+html[data-theme=pixel] .hero-kicker{font:750 10px/1.4 var(--mono);color:#58334b;letter-spacing:.055em}
+html[data-theme=pixel] .hero-kicker i{border:1px solid var(--ink);background:#8acb31}
+html[data-theme=pixel] .hero h1{max-width:min(72%,830px);width:100%;margin:17px auto 24px;font:800 clamp(72px,9.6vw,145px)/.81 var(--sans);letter-spacing:-.088em;text-transform:none;text-shadow:none}
+html[data-theme=pixel] .arcade-title{display:flex;flex-direction:column;align-items:center;gap:.095em;color:var(--arcade-purple);position:relative;z-index:2}
+html[data-theme=pixel] .hero h1 .arcade-title>span{display:block;color:var(--arcade-purple);-webkit-text-stroke:clamp(2px,.25vw,3.5px) var(--arcade-ink);paint-order:stroke fill;text-shadow:3px 4px 0 var(--arcade-ink);white-space:nowrap}
+html[data-theme=pixel] .hero h1 .arcade-title .arcade-bubble{position:relative;z-index:0;background:var(--arcade-green);padding:.035em .23em .12em;border:3px solid var(--arcade-ink);border-radius:clamp(12px,2vw,23px);box-shadow:5px 6px 0 var(--arcade-ink);transform:rotate(-2deg);text-shadow:none;-webkit-text-stroke:0}
+.arcade-bubble::after{content:"";position:absolute;right:12%;bottom:-.16em;width:.24em;height:.24em;border-right:3px solid var(--arcade-ink);border-bottom:3px solid var(--arcade-ink);background:var(--arcade-green);transform:skewY(38deg);box-shadow:4px 3px 0 var(--arcade-ink);z-index:-1}
+html[data-theme=pixel] .hero h1 .arcade-bubble>span{color:#ffe63d;-webkit-text-stroke:clamp(2px,.25vw,3.5px) var(--arcade-ink);paint-order:stroke fill;text-shadow:3px 4px 0 var(--arcade-ink);position:relative;z-index:2}
+html[data-theme=pixel] .hero-copy p{font:550 15px/1.5 var(--sans);color:#513046;max-width:min(67%,490px)}
+html[data-theme=pixel] .hero-copy p strong{font-weight:800;color:var(--ink);font-size:17px}
+html[data-theme=pixel] .hero-copy .actions{margin-top:19px;gap:10px}
+html[data-theme=pixel] .hero-copy .actions .button{border:2px solid var(--ink);border-radius:9px;box-shadow:3px 4px 0 var(--ink);font-weight:800;min-height:48px}
+html[data-theme=pixel] .hero-copy .primary{background:var(--arcade-purple);color:#fff4e7}html[data-theme=pixel] .hero-copy .primary span{background:#4b067e;color:#fff}
+html[data-theme=pixel] .hero-copy .ghost{background:#fff4a5;color:var(--ink)}
+html[data-theme=pixel] .github-hero-link,html[data-theme=pixel] .game-launch{margin-top:14px;background:#fff5ac;border:1.5px solid var(--ink);border-radius:9px;box-shadow:2px 3px 0 var(--ink);vertical-align:middle}
+html[data-theme=pixel] .github-badge{background:var(--arcade-purple);border-radius:7px}html[data-theme=pixel] .game-launch-icon{background:#ff2b99;border-radius:7px}html[data-theme=pixel] .game-launch small,html[data-theme=pixel] .github-hero-link small{color:#604053}
+html[data-theme=pixel] .arcade-panel{display:block;background:var(--arcade-purple);color:#fff7ea;border:3px solid var(--ink);border-radius:18px;box-shadow:7px 8px 0 var(--ink);padding:clamp(15px,2.6vw,33px);max-width:1100px;width:100%;margin:0 auto 34px;position:relative}
+.arcade-panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:21px}
+.arcade-panel-kicker{font:700 9px/1.3 var(--mono);letter-spacing:.07em;color:#f5d9fb;display:block;margin:0 0 7px}
+.arcade-panel-head h2{display:inline-block;margin:0;background:#ffe43f;color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:3px 4px 0 var(--ink);font:800 clamp(18px,2.4vw,31px)/1.05 var(--sans);letter-spacing:-.045em;padding:9px 12px}
+.arcade-panel-controls{display:flex;align-items:center;gap:10px}
+.arcade-panel-controls button{display:grid;place-items:center;width:44px;height:44px;flex:none;background:#ff2b99;color:var(--ink);border:2px solid var(--ink);border-radius:9px;box-shadow:2px 3px 0 var(--ink)}
+.arcade-panel-controls button:hover{background:#ff9ad3}.arcade-panel-controls button:active{transform:translate(2px,2px);box-shadow:none}
+#arcade-count{font:700 11px var(--mono);color:#fff3cd;white-space:nowrap}
+.arcade-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.arcade-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;position:relative;text-align:left;background:#fffdf0;border:2px solid var(--ink);padding:7px;border-radius:14px;color:var(--ink);box-shadow:3px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.arcade-card .visual{height:auto;aspect-ratio:1.2;border:1.5px solid var(--ink);border-radius:8px}
+.arcade-card .visual img{object-fit:contain}.arcade-card .visual.contain img{width:88%;height:78%}
+.arcade-card-copy{padding:10px 5px 8px;flex:1;min-width:0}
+.arcade-card-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;font:750 9px/1.25 var(--mono);color:#67415b;text-transform:uppercase}
+.arcade-level{background:#ffde28;border:1px solid var(--ink);padding:3px 5px;border-radius:4px;white-space:nowrap;color:var(--ink)}
+.arcade-category{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arcade-card-title{display:block;font:800 clamp(17px,2vw,27px)/1.1 var(--sans);letter-spacing:-.045em;margin:8px 0 2px;overflow-wrap:anywhere}
+.arcade-card-action{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:44px;background:#7715c5;color:#fff7e7;border:1.5px solid var(--ink);border-radius:7px;padding:7px 11px;font:800 12px var(--sans);box-shadow:1px 2px 0 var(--ink)}
+.arcade-card-action .ui-icon{width:17px;height:17px}
+.arcade-card:hover{transform:translateY(-4px);box-shadow:3px 8px 0 var(--ink)}.arcade-card:hover .arcade-card-action{background:#ff2b99;color:var(--ink)}
+.arcade-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;color:#f3d9fb;font:650 9px/1.3 var(--mono);letter-spacing:.05em}
+.arcade-panel-foot a{display:flex;align-items:center;gap:7px;min-height:44px;font:800 13px var(--sans);color:#fff4bc;text-decoration:underline;text-underline-offset:4px}
+html[data-theme=pixel] .hero-bottom{border-color:#9266318a;color:#58334b}html[data-theme=pixel] .hero-bottom a{color:var(--ink)}html[data-theme=pixel] .motion-toggle{border-radius:7px;background:#fff4a5;color:var(--ink)}
+html[data-theme=pixel] .strip{background:#fff0a2;border:2px solid var(--ink);border-radius:9px;color:#6a0cb8;box-shadow:4px 5px 0 var(--ink);padding:14px clamp(14px,3vw,42px)}
+html[data-theme=pixel] .section{background:#fff0a2;border:2px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 var(--ink);padding:clamp(32px,5.5vw,72px) clamp(15px,4vw,55px)}
+html[data-theme=pixel] .section::before{display:none}
+html[data-theme=pixel] .section h2,html[data-theme=pixel] .contact h2,html[data-theme=pixel] #ui-lab .section-heading h2,html[data-theme=pixel] #services .section-heading h2,html[data-theme=pixel] #toolkit .section-heading h2{font:800 clamp(37px,5.2vw,76px)/.98 var(--sans);letter-spacing:-.065em;color:var(--arcade-purple);text-transform:none;margin:12px 0 0}
+html[data-theme=pixel] .section h2 em,html[data-theme=pixel] .contact h2 em{color:inherit}
+html[data-theme=pixel] .section h2 .normal-title,html[data-theme=pixel] .contact h2 .normal-title{position:static!important;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;border:0;display:inline}
+html[data-theme=pixel] #work h2 .normal-title{display:none}html[data-theme=pixel] .arcade-work-title{display:inline}html[data-theme=pixel] .arcade-work-title>span{color:#ff2b99}
+html[data-theme=pixel] #work{background:var(--arcade-purple);color:#fff4d2}
+html[data-theme=pixel] #work h2{color:#ffe34d}html[data-theme=pixel] #work .section-heading p,html[data-theme=pixel] #work .work-foot .eyebrow,html[data-theme=pixel] #work .section-heading .eyebrow{color:#f3e2f8}
+html[data-theme=pixel] #work .text-link{color:#fff4bc}
+html[data-theme=pixel] .filter{background:#fff6be;color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:2px 3px 0 var(--ink);font-weight:800}
+html[data-theme=pixel] .filter[aria-pressed=true]{background:#ff2b99;color:var(--ink);border-color:var(--ink)}
+html[data-theme=pixel] .projects{gap:17px}
+html[data-theme=pixel] .project{border:2px solid var(--ink);border-radius:13px;background:#fffdf0;box-shadow:3px 4px 0 var(--ink);padding:6px}
+html[data-theme=pixel] .project .visual{border:1.5px solid var(--ink);border-radius:8px}
+html[data-theme=pixel] .project-info,html[data-theme=pixel] .project:nth-child(n) .project-info{background:#fffdf0;padding:13px 8px 10px}
+html[data-theme=pixel] .project-info h3{font:800 clamp(17px,2vw,25px)/1.1 var(--sans);letter-spacing:-.04em}
+html[data-theme=pixel] .project-info h3 span{border:1.5px solid var(--ink);border-radius:8px;background:#ffe43f;box-shadow:1px 2px 0 var(--ink)}
+html[data-theme=pixel] .project:hover{transform:translateY(-3px);box-shadow:3px 7px 0 var(--ink)}
+html[data-theme=pixel] .service-row,html[data-theme=pixel] .toolkit-group,html[data-theme=pixel] .toolkit-item,html[data-theme=pixel] .lab-card,html[data-theme=pixel] .lab-reset,html[data-theme=pixel] .resume-card,html[data-theme=pixel] .tile{border:2px solid var(--ink);border-radius:12px;background:#fffdf0;box-shadow:3px 4px 0 var(--ink)}
+html[data-theme=pixel] .service-image,html[data-theme=pixel] .service-arrow,html[data-theme=pixel] .toolkit-item .tool-glyph,html[data-theme=pixel] .lab-number,html[data-theme=pixel] .lab-demo{border-radius:8px}
+html[data-theme=pixel] .toolkit-item{box-shadow:none;border-width:1px;background:#fff6bd}
+html[data-theme=pixel] .sky-tile{background:#6909b9;color:#fff6cb}html[data-theme=pixel] .sculpture i{border-color:#ffe34d}
+html[data-theme=pixel] .lime-tile{background:#ff2b99;color:var(--ink)}html[data-theme=pixel] .black-tile{background:#b9e743;color:var(--ink)}
+html[data-theme=pixel] .github-profile-card{background:#6909b9;color:#fff4d2}
+html[data-theme=pixel] .github-profile-action{border:1.5px solid var(--ink);border-radius:8px;background:#ffe43f;color:var(--ink)}
+html[data-theme=pixel] .contact{background:#ffdc1c;color:var(--ink);border:2px solid var(--ink);border-radius:13px;box-shadow:5px 6px 0 var(--ink)}
+html[data-theme=pixel] .contact form{border-radius:12px;background:#fffdf0}
+html[data-theme=pixel] .contact input,html[data-theme=pixel] .contact textarea,html[data-theme=pixel] .contact select{background:#fff6bd;border-radius:8px;border:1px solid var(--ink)}
+html[data-theme=pixel] .contact form .primary{background:#6909b9;color:#fff;box-shadow:2px 3px 0 var(--ink);border-radius:8px}
+html[data-theme=pixel] dialog#detail{border-radius:12px;border:3px solid var(--ink);box-shadow:6px 7px 0 var(--ink)}
+html[data-theme=pixel] footer{color:#fff7e7;font-weight:700}html[data-theme=pixel] footer .footer-brand{color:#fff7e7}html[data-theme=pixel] .footer-brand span{color:#ffe43f}
+html[data-theme=pixel] #quick-nav{background:#ffe43f;border-radius:14px;border:2px solid var(--ink);box-shadow:3px 4px 0 var(--ink)}html[data-theme=pixel] #quick-nav a,html[data-theme=pixel] #quick-nav button{border-radius:8px}html[data-theme=pixel] #quick-nav a[aria-current=location]{background:#6909b9;color:#fff}html[data-theme=pixel] #quick-nav #quick-game{background:#ff2b99;color:var(--ink)}
+html[data-theme=pixel] a:focus-visible,html[data-theme=pixel] button:focus-visible,html[data-theme=pixel] [tabindex]:focus-visible{outline-color:#24122d}
+html[data-theme=pixel] .arcade-card:focus-visible,html[data-theme=pixel] .arcade-panel button:focus-visible,html[data-theme=pixel] #work button:focus-visible{outline-color:#ffe43f}
+@media(min-width:1121px) and (max-width:1400px){html[data-theme=pixel] header{grid-template-columns:minmax(115px,1fr) auto auto}html[data-theme=pixel] .header-actions{display:none}}
+@media(max-width:1120px){html[data-theme=pixel] header{grid-template-columns:minmax(0,1fr) auto;gap:9px;min-height:0;padding:11px 0}html[data-theme=pixel] .hero h1{font-size:clamp(66px,10.8vw,123px)}.arcade-controller{left:-1%}.arcade-handheld{right:1%}.arcade-cartridge{right:3%}}
+@media(max-width:760px){html[data-theme=pixel] main{margin:9px auto 0;padding:0 10px}html[data-theme=pixel] .hero{--gutter:14px;border-width:2px;box-shadow:4px 5px 0 var(--ink);background-size:36px 36px}html[data-theme=pixel] .brand{font-size:15px}html[data-theme=pixel] .brand-mark{width:36px;height:36px}html[data-theme=pixel] .brand small{font-size:8px}html[data-theme=pixel] .hero-copy{padding:29px 0 24px}html[data-theme=pixel] .hero-kicker{font-size:8px;letter-spacing:.015em}html[data-theme=pixel] .hero h1{max-width:100%;font-size:clamp(57px,14vw,104px);margin:19px auto 22px;line-height:.84}html[data-theme=pixel] .hero h1 .arcade-title>span,html[data-theme=pixel] .hero h1 .arcade-bubble>span{text-shadow:2px 3px 0 var(--ink);-webkit-text-stroke:2px var(--ink)}html[data-theme=pixel] .hero h1 .arcade-title .arcade-bubble{border-width:2px;box-shadow:3px 4px 0 var(--ink)}.arcade-bubble::after{border-width:2px;box-shadow:2px 2px 0 var(--ink)}.arcade-controller{width:clamp(57px,15vw,106px);top:19%;left:-3%;opacity:.96}.arcade-handheld{width:clamp(44px,10vw,69px);right:-2%;top:9%}.arcade-cartridge{width:clamp(49px,11vw,78px);right:0;bottom:40%}.arcade-star{width:clamp(34px,7vw,60px);left:1%;bottom:39%}.arcade-orbit-label{display:none}.arcade-spark{width:13px;height:13px}.spark-a{left:16%;top:11%}.spark-b{right:14%;top:22%}.spark-c{display:none}html[data-theme=pixel] .hero-copy p{font-size:13px;line-height:1.45;max-width:82%}html[data-theme=pixel] .hero-copy p strong{font-size:15px}html[data-theme=pixel] .hero-copy .actions{gap:7px;margin-top:16px}html[data-theme=pixel] .hero-copy .actions .button{font-size:12px;padding:8px 10px;min-height:45px;gap:6px;box-shadow:2px 3px 0 var(--ink)}html[data-theme=pixel] .github-hero-link,html[data-theme=pixel] .game-launch{margin:12px 3px 0;min-height:45px}html[data-theme=pixel] .github-hero-link{padding:4px 6px 4px 4px;gap:5px}html[data-theme=pixel] .github-hero-link .github-arrow{display:none}html[data-theme=pixel] .game-launch{padding:4px 7px 4px 4px;gap:6px}html[data-theme=pixel] .game-launch small{font-size:9px}html[data-theme=pixel] .game-launch>.ui-icon{display:none}html[data-theme=pixel] .arcade-panel{padding:12px;border:2px solid var(--ink);border-radius:12px;box-shadow:4px 5px 0 var(--ink);margin-bottom:21px}.arcade-panel-head{gap:7px;margin-bottom:13px}.arcade-panel-kicker{font-size:7px;letter-spacing:0}.arcade-panel-head h2{font-size:18px;padding:7px 8px;box-shadow:2px 3px 0 var(--ink)}.arcade-panel-controls{gap:5px}.arcade-panel-controls button{width:44px;height:44px}#arcade-count{font-size:9px}.arcade-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,75%);grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 4px 8px 1px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#ff2b99 #4b0784}.arcade-card{scroll-snap-align:start;box-shadow:2px 3px 0 var(--ink);padding:5px;border-radius:11px}.arcade-card-title{font-size:19px}.arcade-card-heading{font-size:8px}.arcade-panel-foot{font-size:7px;margin-top:5px}.arcade-panel-foot a{font-size:12px}.arcade-panel-foot>span{max-width:100px}html[data-theme=pixel] .hero-bottom{gap:6px;flex-wrap:wrap;padding:5px 0}html[data-theme=pixel] .hero-bottom>span:first-child{display:none}html[data-theme=pixel] .hero-controls{margin-left:auto}html[data-theme=pixel] .strip{padding:12px;margin-top:16px;gap:10px}html[data-theme=pixel] .strip b{font-size:10px}html[data-theme=pixel] .section{margin-top:19px;padding:28px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--ink)}html[data-theme=pixel] .section h2,html[data-theme=pixel] .contact h2,html[data-theme=pixel] #ui-lab .section-heading h2,html[data-theme=pixel] #services .section-heading h2,html[data-theme=pixel] #toolkit .section-heading h2{font-size:clamp(37px,10vw,57px)}html[data-theme=pixel] .section-heading{margin-bottom:21px}html[data-theme=pixel] .section-heading p,html[data-theme=pixel] .section-center p{font-size:14px}html[data-theme=pixel] .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html[data-theme=pixel] .project{padding:4px;border-radius:9px}html[data-theme=pixel] .project .visual{border-radius:6px}html[data-theme=pixel] .project-info,html[data-theme=pixel] .project:nth-child(n) .project-info{padding:9px 4px 6px}html[data-theme=pixel] .project-info .eyebrow{font-size:8px;line-height:1.3}html[data-theme=pixel] .project-info h3{font-size:16px;gap:3px;overflow-wrap:anywhere}html[data-theme=pixel] .project-info h3 span{width:24px;height:24px;border-radius:5px}html[data-theme=pixel] .project-info h3 span .ui-icon{width:14px;height:14px}html[data-theme=pixel] .contact{margin-top:19px;padding:25px 15px}}
+@media(max-width:360px){html[data-theme=pixel] .hero{--gutter:10px}html[data-theme=pixel] .hero h1{font-size:54px}.arcade-controller{width:54px;left:-2%}.arcade-panel-head h2{font-size:16px;padding:6px}.arcade-panel-controls{gap:3px}#arcade-count{display:none}.arcade-panel-kicker{font-size:7px}.arcade-cards{grid-auto-columns:85%}html[data-theme=pixel] .hero-copy .actions .button{font-size:11px;padding:6px 8px}html[data-theme=pixel] .game-launch{gap:4px}html[data-theme=pixel] .game-launch strong{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.arcade-art{animation:none!important}.arcade-card{transition:none!important}}
+html[data-motion=off] .arcade-art{animation:none!important}

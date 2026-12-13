@@ -2,10 +2,11 @@
 const A='assets/';
 const uiIcon=(name,cls='')=>window.PortfolioIcons.node(name,cls);
 const root=document.documentElement,themeButtons=[...document.querySelectorAll('[data-style]')];
-const themeInfo={studio:{indicator:'STUDIO EDITION',color:'#0b0b0b'},pixel:{indicator:'PIXEL EDITION',color:'#f54b9c'},sticker:{indicator:'STICKER EDITION',color:'#2c6a4f'}};
+const themeInfo={studio:{indicator:'STUDIO EDITION',color:'#0b0b0b'},pixel:{indicator:'PIXEL EDITION',color:'#ffdc18'},sticker:{indicator:'STICKER EDITION',color:'#2c6a4f'}};
 function applyTheme(theme,persist=false){
  const mode=Object.hasOwn(themeInfo,theme)?theme:'sticker';const previous=root.dataset.theme;
  root.dataset.theme=mode;
+ const heroTitle=document.querySelector('.hero h1');if(mode==='pixel')heroTitle.setAttribute('aria-label','Let the ideas begin.');else heroTitle.removeAttribute('aria-label');
  themeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.style===mode)));
  document.getElementById('mode-indicator').textContent=themeInfo[mode].indicator;
  document.querySelector('meta[name="theme-color"]').content=themeInfo[mode].color;
