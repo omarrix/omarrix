@@ -18,6 +18,7 @@
  
  const gameIcon=(name,cls='')=>window.PortfolioIcons.node(name,cls);
  const landmarkIcons={services:'layers','ui-lab':'layout',toolkit:'tool',contact:'mail'};
+ document.addEventListener('portfolio:project-open',event=>{if(!game.open)return;const e=entries.find(v=>v.id===event.detail.id&&v.p);if(!e)return;visited.add(e.id);e.node.classList.add('is-visited');e.marker.classList.add('is-visited');e.destination?.classList.add('is-visited');updateProgress()});
  function updateProgress(){get('game-visited').textContent=String(visited.size).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0')+' explored';get('game-progress-rail').setAttribute('aria-valuenow',String(visited.size));get('game-progress-fill').style.width=(visited.size/projects.length*100)+'%';}
  function goto(e){clearInput();waypoint={x:e.x,y:e.y};targetMarker.style.left=e.x+'px';targetMarker.style.top=e.y+'px';targetMarker.hidden=false;toggleMap(false);announce.textContent='Walking to '+e.name+'.';}
  function toggleMap(show,restoreFocus=true){if(!game.open&&show)return;mapPanel.hidden=!show;mapToggle.setAttribute('aria-expanded',String(show));mapToggle.setAttribute('aria-label',show?'Hide map destinations':'Show map destinations');if(show){clearInput();mapSearch.value='';filterMap();mapSearch.focus({preventScroll:true})}else if(restoreFocus&&game.open&&!dialog.open){viewport.focus({preventScroll:true})}}
