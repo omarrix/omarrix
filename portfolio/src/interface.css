@@ -102,3 +102,8 @@ html.quick-nav-visible footer{padding-bottom:100px}
 #quick-nav a[aria-current=location]::after{display:none}
 @media(max-width:420px){#quick-nav{justify-content:space-between}#quick-nav a,#quick-nav button{flex:1 1 0;min-width:44px;max-width:none}}
 #game-viewport:has(#game-map-panel:not([hidden])){touch-action:pan-y}
+
+/* ChatGPT Blossom: unmodified mark from OpenAI's sign-in-with-chatgpt-devkit, assets/brand/chatgpt-dialog-72.svg. ChatGPT is a trademark of OpenAI. */
+.tool-glyph.tool-gpt{background:#fffdf8;color:#0d0d0d;border:1px solid #d5d0c7}
+.tool-glyph.tool-gpt>svg{display:block;width:75%;height:75%;flex:none}
+html[data-theme=studio] .hero-tool .tool-gpt{background:#fffdf8;border-color:#fffdf8;box-shadow:inset 0 2px 2px #fff,0 5px 0 #0b0b0b,0 15px 36px #0008,0 0 30px #ba87d323}
