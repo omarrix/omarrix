@@ -1,0 +1,88 @@
+/* Design tokens. Every colour, size, space and duration on the site comes from here. */
+
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url('/fonts/mona-sans.woff2') format('woff2-variations'), url('/fonts/mona-sans.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+2190-2192;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url('/fonts/mona-sans-ext.woff2') format('woff2-variations'), url('/fonts/mona-sans-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url('/fonts/readex-arabic.woff2') format('woff2-variations'), url('/fonts/readex-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+:root {
+  /* Colour: one ground, one ink, one accent; fields borrowed from the work itself. */
+  --ground: #0d0c0b;
+  --ground-raised: #171513;
+  --ground-high: #221f1c;
+  --ink: #f2eee8;
+  --ink-soft: #bfb8ae;
+  --paper: #e8e5df;
+  --paper-raised: #dcd8d1;
+  --paper-ink: #12100e;
+  --paper-ink-soft: #4d4842;
+  --accent: #ff5a24;
+  --accent-hover: #ff7442;
+  --on-accent: #140703;
+  --wine: #4a0e1b;
+  --wine-raised: #5a1424;
+  --wine-ink: #f8ebe4;
+  --focus: #ff5a24;
+
+  /* Field roles, switched by sections */
+  --bg: var(--ground);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --surface: var(--ground-raised);
+
+  /* Type: one family; five sizes do all the visible work. */
+  --font: 'Mona Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-ar: 'Readex Pro', 'Mona Sans', 'Segoe UI', sans-serif;
+  --size-display: clamp(4.25rem, 12.4vw, 14.5rem);
+  --size-headline: clamp(2.6rem, 6.4vw, 7.25rem);
+  --size-statement: clamp(1.45rem, 1rem + 1.35vw, 2.25rem);
+  --size-body: clamp(1rem, 0.94rem + 0.26vw, 1.1875rem);
+  --size-small: 0.875rem;
+  --track-display: -0.045em;
+  --track-headline: -0.035em;
+  --track-statement: -0.015em;
+
+  /* Space and grid */
+  --margin: clamp(16px, 2.25vw, 36px);
+  --gutter: clamp(12px, 1.6vw, 24px);
+  --section: clamp(104px, 13vw, 220px);
+  --measure: 34em;
+  --bar: 68px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur: 420ms;
+  --dur-slow: 900ms;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --bar: 60px;
+    --size-display: clamp(3.5rem, 19.5vw, 6rem);
+    --size-headline: clamp(2.4rem, 11vw, 3.5rem);
+  }
+}

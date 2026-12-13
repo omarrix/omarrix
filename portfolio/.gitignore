@@ -6,3 +6,8 @@ dist/
 !.env.example
 .DS_Store
 Thumbs.db
+.cache/
+.wrangler/
+test-results/
+playwright-report/
+.taste-skill/
