@@ -1,0 +1,101 @@
+
+/* Pixel-only tactile arcade interactions. The Studio and Sticker editions retain their original layouts. */
+.retro-boot-screen[hidden],#game-guide:not([open]),#guide-back[hidden]{display:none!important}
+.retro-boot-screen{position:absolute;inset:0;z-index:5;background:#215dcc;color:#fff7e3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7%;text-align:center;padding:8%;font:600 clamp(7px,1vw,12px) var(--mono)}
+.retro-boot-screen strong{font:800 clamp(15px,3.1vw,42px)/1 var(--mono);letter-spacing:-.1em}
+.retro-boot-screen small{font-size:.7em;letter-spacing:.08em}
+.retro-boot-track{width:74%;height:13%;border:2px solid #fff7e3;background:#132448;padding:2px;box-shadow:2px 2px 0 #132448}
+.retro-boot-track i{display:block;width:100%;height:100%;background:repeating-linear-gradient(90deg,#fff7e3 0 8px,#132448 8px 10px);transform-origin:left;animation:boot-ticks .52s steps(9,end) both}
+@keyframes boot-ticks{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+html[data-theme=pixel] .retro-vending{--machine:#df5137;--machine-dark:#923a31;--machine-cream:#f8e8b6;--machine-ink:#2a202d;background:linear-gradient(150deg,#ee6a48,#db4a31 72%);border:2px solid #321d2a;border-radius:19px 19px 10px 10px;padding:0 clamp(14px,2.8vw,32px) 17px;box-shadow:7px 9px 0 #080a1a,inset 0 2px 0 #ffad7d,inset -7px -7px 0 #b93b2c;color:#fff5d9;margin-top:22px;position:relative}
+.vending-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;padding:12px 0 8px;min-height:33px;border-bottom:1px solid #972d25;color:#fff1cd;font:700 9px/1.2 var(--mono);letter-spacing:.05em}
+.vending-ready{display:flex;align-items:center;gap:5px;white-space:nowrap}.vending-ready i,.vending-display-kicker i{width:7px;height:7px;background:#8eec91;border-radius:50%;box-shadow:0 0 7px #8eec91}
+.vending-cat{position:absolute;width:clamp(84px,12vw,145px);right:16%;bottom:calc(100% - 12px);pointer-events:none;filter:drop-shadow(2px 3px 0 #11152670)}.vending-cat svg{display:block;width:100%}
+.retro-vending .arcade-panel-head{background:transparent;border:0;margin:0;padding:20px 0 18px;gap:15px}
+.retro-vending .arcade-panel-head h2{font:800 clamp(25px,3.1vw,43px)/1 var(--sans);letter-spacing:-.05em;color:#fff4d6}
+.retro-vending .arcade-panel-kicker{color:#ffe5c3;font-size:9px}.retro-vending .arcade-panel-head p{font:500 13px/1.5 var(--sans);margin:7px 0 0;color:#fff3d4}
+.retro-vending .arcade-panel-controls button{border:2px solid #52282b;border-radius:8px;background:#f9cf65;color:#352130;box-shadow:2px 3px 0 #793126}
+.retro-vending .arcade-panel-controls button:hover{background:#f6e7c7}
+.vending-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,25%);gap:18px;align-items:stretch}
+.vending-window{min-width:0;border:5px solid #d3d0bf;border-radius:14px;box-shadow:0 0 0 2px #87362e,inset 0 0 0 2px #9a8772,0 5px 0 #91392d;background:radial-gradient(ellipse at 50% 0,#fff2ae,#d59c52 76%);padding:14px 14px 10px;position:relative;color:#302230}
+.vending-glass-head{display:flex;justify-content:space-between;gap:6px;color:#684833;font:700 10px/1.3 var(--mono);padding:2px 3px 8px;border-bottom:1px solid #93623b75}
+.retro-vending .arcade-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.3vw,18px);padding:8px 2px 5px}
+.retro-vending .arcade-card{color:#302230;padding:5px 4px 8px;min-width:0;gap:0;transition:background .2s;border:1px solid transparent;border-radius:8px}
+.retro-vending .arcade-card[aria-pressed=true]{background:#ffedb9;border:1px solid #a87645;box-shadow:inset 0 -2px 0 #c88d50}
+.retro-vending .retro-cartridge{aspect-ratio:.94;transform:none;box-shadow:4px 5px 0 #51332f80,inset 0 1px 0 #ffffff80;padding:7px 7px 16px;border-radius:10px 10px 4px 4px}
+.retro-vending .arcade-card:nth-child(2n) .retro-cartridge{transform:none}
+.retro-vending .arcade-card:hover .retro-cartridge{transform:translateY(-3px)}
+.retro-vending .arcade-card-copy{padding:10px 1px 7px}
+.retro-vending .arcade-card-title{font-size:clamp(14px,1.65vw,24px);color:#302230;letter-spacing:-.04em}
+.retro-vending .arcade-card-heading{color:#664d39;font-size:8px}
+.retro-vending .arcade-level{background:#f7e4a9;border:1px solid #9d7952;color:#302230}
+.vending-select{display:flex;justify-content:space-between;align-items:center;gap:5px;min-height:35px;padding:5px 9px;border:1px solid #855631;background:#f4c958;color:#342331;border-radius:5px;font:800 9px var(--mono)}
+.vending-select i{width:23px;height:15px;border:2px solid #fff1d0;border-radius:50%;background:#cb302d;box-shadow:0 2px 0 #8f312b,inset 0 2px 0 #ff8c6c}
+.arcade-card[aria-pressed=true] .vending-select{background:#fff1ba}.arcade-card[aria-pressed=true] .vending-select i{background:#2376c4;box-shadow:0 2px 0 #244c74,inset 0 2px 0 #90d8fb}
+.vending-controls{display:flex;flex-direction:column;min-width:0;gap:10px;padding:12px;background:#b9402f;border:1px solid #8c332d;border-radius:10px;box-shadow:inset 3px 4px 0 #a43529,inset -1px -1px 0 #ed7453}
+.vending-display{display:flex;flex-direction:column;gap:6px;background:#1b2930;color:#a9eb9c;min-height:94px;padding:11px;border:3px solid #8e302b;border-radius:5px;box-shadow:inset 0 0 0 1px #537063}
+.vending-display-kicker{display:flex;align-items:center;gap:6px;font:700 9px var(--mono);letter-spacing:.055em}.vending-display strong{font:800 clamp(15px,1.6vw,23px)/1.15 var(--mono);letter-spacing:-.06em;overflow-wrap:anywhere}.vending-display small{color:#cee7bf;font:500 10px/1.3 var(--mono)}
+.vending-slot{display:flex;align-items:center;justify-content:flex-end;gap:11px;min-height:34px}
+.vending-slot>span:first-child{width:58px;height:27px;background:#ea9e43;border:2px solid #822e26;border-radius:4px;box-shadow:inset 2px 2px 0 #ffd786;position:relative}.vending-slot>span:first-child::after{content:"";position:absolute;inset:10px 8px;background:#292c33;border-radius:4px}
+.vending-slot>span:last-child{width:31px;height:31px;border-radius:50%;border:3px solid #d9d9cb;background:linear-gradient(135deg,#858d92,#eef2df);box-shadow:2px 2px 0 #88352a;position:relative}.vending-slot>span:last-child::after{content:"";position:absolute;inset:11px 5px;background:#262935;transform:rotate(-23deg)}
+.vending-tray{position:relative;background:#3a272a;border:3px solid #8e302b;box-shadow:inset 0 8px 15px #21182080;border-radius:7px;padding:8px;flex:1;min-height:105px;overflow:hidden;display:grid;place-items:center}
+#vending-preview{width:min(100%,155px);background:var(--tray-accent,#cf8b39);border:2px solid #231f29;padding:5px;transform:rotate(-3deg);border-radius:7px;box-shadow:3px 5px 0 #17131a70}
+#vending-preview .visual{aspect-ratio:1.5;height:auto;border:1px solid #27212a;border-radius:3px}
+#vending-preview .visual img{object-fit:contain}
+.vending-tray-caption{font:700 8px var(--mono);letter-spacing:.07em;color:#e2bfb0;position:absolute;bottom:4px;right:5px}
+.vending-tray.is-dispensing #vending-preview{animation:dispense .38s cubic-bezier(.2,.8,.25,1) both}
+@keyframes dispense{0%{transform:translateY(-140%) rotate(-10deg);opacity:0}75%{transform:translateY(4px) rotate(-4deg);opacity:1}100%{transform:translateY(0) rotate(-3deg);opacity:1}}
+#vending-open{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:46px;color:#302230;background:#ffe08a;border:2px solid #87362e;border-radius:5px;box-shadow:2px 3px 0 #87362e;padding:7px 10px;text-align:left;font:800 12px/1.25 var(--sans)}
+#vending-open svg{width:18px;height:18px;flex:none}#vending-open:hover{background:#fff1c6}#vending-open:disabled{opacity:.5}
+.vending-note{min-height:24px;margin:0;font:600 10px/1.3 var(--sans);color:#fff0ce}
+.retro-vending .arcade-panel-foot{color:#fff1d1;border-color:#a63b2d;margin-top:13px}.retro-vending .arcade-panel-foot a{color:#fff5dc}
+.locker-toggle,.locker-door{display:none}
+html[data-theme=pixel] #toolkit .toolkit-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+html[data-theme=pixel] #toolkit .toolkit-group{position:relative;display:flex;flex-direction:column;min-width:0;padding:8px;background:linear-gradient(100deg,#efad26,#f6c343 75%,#be751d);border:2px solid #9b681f;border-radius:4px;box-shadow:5px 6px 0 #080a1a,inset 2px 2px 0 #ffe19b;color:#33251f;overflow:hidden}
+html[data-theme=pixel] #toolkit .toolkit-group h3{font:800 11px/1.3 var(--mono);color:#34251d;min-height:29px;margin:0;padding:8px 7px 6px;border:0}
+html[data-theme=pixel] .locker-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;margin-bottom:6px;min-height:44px;color:#392820;background:#ffda78;border:1px solid #9a681f;border-radius:3px;box-shadow:inset 0 1px 0 #ffedb1;font:750 10px var(--mono);text-align:left}
+.locker-toggle .ui-icon{width:17px;height:17px}
+html[data-theme=pixel] .locker-bay{position:relative;isolation:isolate;flex:1;min-height:315px;background:linear-gradient(90deg,#a66b22,#7a481d 13%,#a66a21 90%,#6b401d);border:2px solid #8c591d;padding:8px;perspective:800px;overflow:hidden;box-shadow:inset 5px 5px 10px #51301577}
+html[data-theme=pixel] #toolkit .toolkit-items{display:grid;grid-template-columns:1fr;gap:7px;min-width:0}
+html[data-theme=pixel] #toolkit .toolkit-item{min-width:0;background:#fff1d2;color:#30261f;border:1px solid #91622b;border-radius:4px;padding:8px;box-shadow:1px 2px 0 #65411e}
+html[data-theme=pixel] #toolkit .toolkit-item strong{color:#34291f}
+html[data-theme=pixel] #toolkit .toolkit-item small{color:#685340}
+html[data-theme=pixel] .locker-door{display:block;position:absolute;inset:0;z-index:2;background:linear-gradient(112deg,#ffda58 0%,#ecb12b 45%,#ca851b 100%);border:2px solid #9d631b;box-shadow:inset 2px 2px 0 #ffe290,inset -3px -3px 0 #b57822;transform-origin:left center;transform:rotateY(0deg);transition:transform .42s cubic-bezier(.2,.75,.2,1);cursor:pointer;color:#4c351c}
+html[data-theme=pixel] .locker-is-open .locker-door{transform:rotateY(-102deg);pointer-events:none}
+.locker-vents{position:absolute;left:25%;right:25%;display:grid;gap:7px}.locker-vents-top{top:12%}.locker-vents-bottom{bottom:14%}.locker-vents i{display:block;height:7px;border-radius:2px;background:linear-gradient(#ffe080,#d29a25 60%,#986318);box-shadow:1px 3px 1px #926020}
+.locker-door-label{position:absolute;left:12%;right:16%;top:44%;font:850 clamp(20px,2.4vw,31px)/1 var(--sans);letter-spacing:-.06em;text-align:center;color:#5a3c1d}
+.locker-decal{position:absolute;left:12%;top:57%;max-width:76%;padding:8px 7px;transform:rotate(-8deg);border:2px solid #ffe9ba;border-radius:4px;background:#245c8a;color:#fff1da;font:750 9px/1.2 var(--mono);box-shadow:1px 2px 0 #9b6728}
+.toolkit-group:nth-child(2) .locker-decal{background:#b73c3c;transform:rotate(6deg)}.toolkit-group:nth-child(3) .locker-decal{background:#398350}
+.locker-handle{position:absolute;right:5%;top:42%;width:13px;height:48px;border:2px solid #93601b;border-radius:3px;background:linear-gradient(90deg,#a66b1d,#e4ab2c);box-shadow:1px 2px 0 #88591b}
+.locker-handle::after{content:"";position:absolute;left:3px;right:3px;bottom:7px;height:11px;background:#4f371d;border-radius:3px}
+#game-help{display:none}
+html[data-theme=pixel] #game-help{position:absolute;top:15px;left:15px;z-index:12;display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid #77739a;border-radius:4px;background:#202340;color:#f6e7c7;font:700 12px var(--g-mono);box-shadow:2px 3px 0 #080a1a}
+#game-help svg{width:20px;height:20px;flex:none}
+html[data-theme=pixel] #game-welcome{display:none}
+#game-guide{position:fixed;inset:0;width:min(940px,calc(100% - 30px));max-width:none;max-height:calc(100dvh - 30px);margin:auto;padding:0;overflow:auto;background:#ffe879;color:#211b27;border:4px solid #211b27;border-radius:3px;box-shadow:8px 9px 0 #080a1a;overscroll-behavior:contain;animation:none;z-index:100}
+#game-guide::backdrop{background:#080a1ae0}
+.guide-inner{position:relative;overflow:hidden;isolation:isolate;padding:clamp(20px,4vw,47px);min-height:420px;display:flex;flex-direction:column;gap:clamp(15px,3vw,30px)}
+.guide-hud{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:2;font:800 10px/1.3 var(--mono);letter-spacing:.04em}
+.guide-hearts,.guide-coins{display:flex;align-items:center;gap:4px;flex:none}.guide-hearts svg,.guide-coins svg{width:clamp(20px,3.3vw,34px);height:auto}
+.guide-content{position:relative;min-height:240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,28%);gap:10px;align-items:center}
+.guide-copy{position:relative;z-index:2;min-width:0}
+.guide-page-label{font:800 10px var(--mono);letter-spacing:.05em}
+#guide-title{font:900 clamp(49px,7.4vw,96px)/.85 var(--mono);letter-spacing:-.12em;margin:12px 0 23px;color:#211b27;text-transform:uppercase}
+#guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.guide-step{display:flex;align-items:flex-start;gap:9px;min-width:0}.guide-step-number{display:grid;place-items:center;width:32px;height:32px;background:#211b27;color:#ffe879;border-radius:50%;font:800 17px var(--mono);flex:none}
+.guide-step strong{display:block;font:800 16px/1.1 var(--sans);margin:2px 0 7px}
+.guide-step p{font:500 13px/1.45 var(--sans);margin:0;max-width:260px;color:#342c2e}
+.guide-art{position:relative;align-self:stretch;min-height:240px;pointer-events:none}
+.guide-cloud{position:absolute;display:block;width:58%;filter:drop-shadow(2px 3px 0 #211b2726)}.guide-cloud svg,.guide-palm svg{display:block;width:100%}.cloud-one{top:1%;left:0}.cloud-two{top:11%;right:0;width:47%}.guide-palm{position:absolute;bottom:-1%;right:4%;width:min(100%,190px);display:block;filter:drop-shadow(3px 4px 0 #211b2726)}
+.guide-ground{position:absolute;bottom:0;left:-12%;right:-30%;height:9px;background:#c78537;border-top:4px solid #776338;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);z-index:-1}
+.guide-footer{display:flex;justify-content:flex-end;align-items:center;gap:12px;position:relative;z-index:3}
+.guide-footer button{min-height:46px;padding:10px 15px;font:800 12px var(--mono);cursor:pointer;color:#211b27;background:#fff3c0;border:2px solid #211b27;border-radius:3px;box-shadow:3px 4px 0 #211b27}
+#guide-skip{background:transparent;border-color:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:3px}
+#guide-next{background:#258dc0;color:#fff7e4;border:3px solid #211b27;box-shadow:4px 4px 0 #211b27,inset 0 3px 0 #73c4dc;min-width:130px}
+#guide-next:hover{background:#1d709d}
+#game-guide button:focus-visible{outline:3px solid #1c719b;outline-offset:3px}
+@media(max-width:900px){.vending-body{grid-template-columns:minmax(0,1fr) minmax(175px,27%);gap:12px}.vending-window{padding:9px}.vending-controls{padding:9px}.retro-vending .arcade-card-title{font-size:18px}.vending-display strong{font-size:17px}html[data-theme=pixel] #toolkit .toolkit-groups{gap:10px}}
+@media(max-width:760px){html[data-theme=pixel] .retro-vending{margin-top:12px;padding:0 11px 9px;border-radius:12px;box-shadow:4px 5px 0 #080a1a,inset -3px -3px 0 #b93b2c}.vending-top{font-size:7px;padding:8px 0;gap:5px}.vending-cat{right:15%;width:84px}.retro-vending .arcade-panel-head{padding:13px 0 10px;gap:6px}.retro-vending .arcade-panel-head h2{font-size:24px}.retro-vending .arcade-panel-kicker{font-size:7px}.retro-vending .arcade-panel-head p{font-size:11px;line-height:1.25}.retro-vending .arcade-panel-controls{gap:4px}.retro-vending .arcade-panel-controls button{width:44px;height:44px}.vending-body{grid-template-columns:minmax(0,1fr);gap:10px}.vending-window{border-width:4px;border-radius:9px;padding:8px}.vending-glass-head{font-size:8px}.retro-vending .arcade-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:61%;gap:8px;overflow-x:auto;padding:5px 3px 7px;scrollbar-color:#b96135 #f2d18e}.retro-vending .arcade-card{padding:4px 4px 6px}.retro-vending .retro-cartridge{aspect-ratio:1.12;padding:5px 5px 15px}.retro-vending .arcade-card-title{font-size:17px}.vending-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:8px}.vending-display{min-height:77px;padding:7px;gap:4px;grid-column:1}.vending-display strong{font-size:15px}.vending-display small{font-size:9px}.vending-display-kicker{font-size:8px}.vending-slot{display:none}.vending-tray{grid-column:2;grid-row:1/3;min-height:92px;padding:6px}#vending-preview{max-width:100px}.vending-tray-caption{font-size:6px}#vending-open{grid-column:1;min-height:44px;font-size:11px;padding:6px}.vending-note{grid-column:1/-1;min-height:0;font-size:10px}.retro-vending .arcade-panel-foot{margin-top:6px;font-size:7px}.retro-vending .arcade-panel-foot a{font-size:10px}html[data-theme=pixel] #toolkit .toolkit-groups{grid-template-columns:1fr;gap:15px}html[data-theme=pixel] .locker-bay{min-height:260px}.locker-door-label{font-size:34px}.locker-vents{left:30%;right:30%}.locker-decal{left:22%;font-size:11px}.locker-handle{right:13%}.locker-toggle .ui-icon{width:18px;height:18px}html[data-theme=pixel] #game-help{top:9px;left:9px;padding:7px 9px;font-size:10px;gap:5px}#game-help svg{width:17px;height:17px}.guide-inner{min-height:0;padding:20px;gap:18px}.guide-hud{font-size:8px}.guide-content{grid-template-columns:1fr;min-height:0}.guide-art{position:absolute;right:-7px;top:-8px;width:94px;height:90px;min-height:0;opacity:.85}.guide-palm{display:none}.guide-cloud{width:72%}.cloud-two{top:22%;width:55%}.guide-ground{display:none}#guide-title{font-size:clamp(40px,9vw,69px);margin:13px 0 19px}#guide-steps{grid-template-columns:1fr;gap:13px}.guide-step-number{width:29px;height:29px;font-size:15px}.guide-step strong{font-size:15px}.guide-step p{max-width:none;font-size:13px}.guide-footer{gap:6px;flex-wrap:wrap}.guide-footer button{padding:9px 10px;font-size:11px;min-height:44px}#guide-next{min-width:106px}}
+@media(max-width:360px){.retro-vending .arcade-panel-head h2{font-size:21px}.retro-vending .arcade-cards{grid-auto-columns:72%}.vending-display strong{font-size:13px}.guide-inner{padding:15px}.guide-hud>span{font-size:7px}.guide-hearts,.guide-coins{gap:2px}.guide-hearts svg,.guide-coins svg{width:18px}.guide-art{width:70px}.guide-footer{gap:4px}#guide-next{min-width:94px}}
+@media(prefers-reduced-motion:reduce){.locker-door,.retro-vending .retro-cartridge,.vending-tray.is-dispensing #vending-preview,.retro-boot-track i{animation:none!important;transition:none!important}}
+html[data-motion=off] .locker-door,html[data-motion=off] .retro-vending .retro-cartridge,html[data-motion=off] .vending-tray.is-dispensing #vending-preview{transition:none!important;animation:none!important}

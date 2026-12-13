@@ -9,6 +9,13 @@
  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
  const mapPanel=get('game-map-panel'),mapToggle=get('game-map-toggle'),mapList=get('game-destination-list'),mapSearch=get('game-map-search');
  const mapOpen=()=>!mapPanel.hidden;
+ const guide=get('game-guide');const guideOpen=()=>guide.open;
+ let guidePage=0,guideSeen=false;try{guideSeen=localStorage.getItem('omar-game-guide-v1')==='seen'}catch(e){}
+ const guidePages=[[['Move around','Use W A S D or the arrow keys. On mobile, use the direction pad or tap the ground.'],['Make a jump','Press SPACE, or tap Jump, to make your character hop.']],[['Discover projects','Move near a project and press E or Open. You can also select a project directly.'],['Find your way','Open the Map to search for a destination. Press ESC or Exit to return to the portfolio.']]];
+ function renderGuide(){get('guide-page-label').textContent='LEVEL 0'+(guidePage+1)+' / 02';get('guide-title').replaceChildren(document.createTextNode(guidePage?'EXPLORE':'HOW TO'),document.createElement('br'),document.createTextNode(guidePage?'THE WORLD.':'PLAY?'));const list=get('guide-steps');list.replaceChildren();guidePages[guidePage].forEach((item,i)=>{const row=el('div','guide-step'),num=el('span','guide-step-number',String(i+1)),copy=el('div');copy.append(el('strong','',item[0]),el('p','',item[1]));row.append(num,copy);list.append(row)});get('guide-back').hidden=guidePage===0;get('guide-next').textContent=guidePage?'Start playing →':'Next →';}
+ function showGuide(){if(!game.open||guide.open||dialog.open)return;clearInput();toggleMap(false,false);guidePage=0;renderGuide();guide.showModal();get('guide-next').focus({preventScroll:true})}
+ get('game-help').addEventListener('click',showGuide);get('guide-back').addEventListener('click',()=>{guidePage=0;renderGuide();get('guide-next').focus()});get('guide-next').addEventListener('click',()=>{if(guidePage===0){guidePage=1;renderGuide()}else guide.close()});get('guide-skip').addEventListener('click',()=>guide.close());guide.addEventListener('close',()=>{guideSeen=true;try{localStorage.setItem('omar-game-guide-v1','seen')}catch(e){}if(game.open){viewport.focus({preventScroll:true});clearInput();announce.textContent='Ready to explore.'}});
+ 
  const gameIcon=(name,cls='')=>window.PortfolioIcons.node(name,cls);
  const landmarkIcons={services:'layers','ui-lab':'layout',toolkit:'tool',contact:'mail'};
  function updateProgress(){get('game-visited').textContent=String(visited.size).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0')+' explored';get('game-progress-rail').setAttribute('aria-valuenow',String(visited.size));get('game-progress-fill').style.width=(visited.size/projects.length*100)+'%';}
@@ -48,14 +55,14 @@
  }
  function clearInput(){keys.clear();held.clear();waypoint=null;targetMarker.hidden=true;walker.classList.remove('is-moving');document.querySelectorAll('[data-game-dir]').forEach(b=>b.classList.remove('is-held'))}
  function activate(e){
-  if(!e||dialog.open||mapOpen())return;clearInput();
+  if(!e||dialog.open||mapOpen()||guideOpen())return;clearInput();
   if(e.p){
    visited.add(e.id);e.node.classList.add('is-visited');e.marker.classList.add('is-visited');e.destination?.classList.add('is-visited');updateProgress();
    detail(e.p);announce.textContent='Opened '+e.name;
   }else{pendingHash='#'+e.id;game.close()}
  }
  function jump(){
-  if(!game.open||dialog.open||mapOpen()||jumping)return;jumping=true;walker.classList.add('is-jumping');
+  if(!game.open||dialog.open||mapOpen()||guideOpen()||jumping)return;jumping=true;walker.classList.add('is-jumping');
   clearTimeout(jumpTimer);jumpTimer=setTimeout(()=>{jumping=false;walker.classList.remove('is-jumping')},motion()?450:90);
   announce.textContent='Jump!';
  }
@@ -63,23 +70,23 @@
  function tick(now){
   if(!game.open)return;const dt=Math.min(.045,(now-last||0)/1000);last=now;
   let dx=0,dy=0;const activeDirs=new Set([...Array.from(keys).map(k=>directions[k]),...held.values()]);
-  if(!dialog.open&&!mapOpen()){dx=Number(activeDirs.has('right'))-Number(activeDirs.has('left'));dy=Number(activeDirs.has('down'))-Number(activeDirs.has('up'));const len=Math.hypot(dx,dy);
+  if(!dialog.open&&!mapOpen()&&!guideOpen()){dx=Number(activeDirs.has('right'))-Number(activeDirs.has('left'));dy=Number(activeDirs.has('down'))-Number(activeDirs.has('up'));const len=Math.hypot(dx,dy);
    if(len){waypoint=null;targetMarker.hidden=true;move(dx/len*365*dt,dy/len*365*dt)}
    else if(waypoint){const tx=waypoint.x-x,ty=waypoint.y-y,d=Math.hypot(tx,ty),step=365*dt;if(d<=step+2){x=waypoint.x;y=waypoint.y;waypoint=null;targetMarker.hidden=true}else{move(tx/d*step,ty/d*step)}}
   }
-  const moving=!dialog.open&&!mapOpen()&&(dx!==0||dy!==0||!!waypoint);walker.classList.toggle('is-moving',moving);if(moving||wasMoving)render();wasMoving=moving;frame=requestAnimationFrame(tick);
+  const moving=!dialog.open&&!mapOpen()&&!guideOpen()&&(dx!==0||dy!==0||!!waypoint);walker.classList.toggle('is-moving',moving);if(moving||wasMoving)render();wasMoving=moving;frame=requestAnimationFrame(tick);
  }
  function begin(){
-  if(game.open||dialog.open)return;build();previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;pendingHash=null;game.showModal();document.body.style.overflow='hidden';toggleMap(false,false);updateProgress();clearInput();viewport.focus({preventScroll:true});measure();last=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);announce.textContent='Game started. Use arrow keys or W A S D to move, Space to jump.';
+  if(game.open||dialog.open)return;build();previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;pendingHash=null;game.showModal();document.body.style.overflow='hidden';toggleMap(false,false);updateProgress();clearInput();viewport.focus({preventScroll:true});measure();last=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);announce.textContent='Game started. Use arrow keys or W A S D to move, Space to jump.';if(document.documentElement.dataset.theme==='pixel'&&!guideSeen)showGuide();
  }
  function reset(){toggleMap(false,false);clearInput();x=start.x;y=start.y;walker.classList.remove('is-jumping');jumping=false;render();viewport.focus({preventScroll:true});announce.textContent='Returned to the starting point.'}
  launch.addEventListener('click',begin);get('game-exit').addEventListener('click',()=>game.close());get('game-reset').addEventListener('click',reset);get('game-jump').addEventListener('click',()=>{if(mapOpen())toggleMap(false);jump();viewport.focus({preventScroll:true})});openBtn.addEventListener('click',()=>activate(nearest));
- game.addEventListener('cancel',e=>{if(mapOpen()){e.preventDefault();toggleMap(false)}else clearInput()});game.addEventListener('close',()=>{cancelAnimationFrame(frame);clearTimeout(jumpTimer);jumping=false;walker.classList.remove('is-jumping');toggleMap(false,false);clearInput();document.body.style.overflow=previousOverflow;if(pendingHash){const dest=document.querySelector(pendingHash);history.replaceState(null,'',location.pathname+location.search+pendingHash);dest?.scrollIntoView({behavior:motion()?'smooth':'auto'});pendingHash=null}else if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true})});
+ game.addEventListener('cancel',e=>{if(mapOpen()){e.preventDefault();toggleMap(false)}else clearInput()});game.addEventListener('close',()=>{if(guide.open)guide.close();cancelAnimationFrame(frame);clearTimeout(jumpTimer);jumping=false;walker.classList.remove('is-jumping');toggleMap(false,false);clearInput();document.body.style.overflow=previousOverflow;if(pendingHash){const dest=document.querySelector(pendingHash);history.replaceState(null,'',location.pathname+location.search+pendingHash);dest?.scrollIntoView({behavior:motion()?'smooth':'auto'});pendingHash=null}else if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true})});
  dialog.addEventListener('close',()=>{if(game.open){document.body.style.overflow='hidden';viewport.focus({preventScroll:true});clearInput()}});
  function isControl(t){return t instanceof Element&&!!t.closest('input,textarea,select,button,a,[contenteditable]:not([contenteditable=false]),[role=button]')}
  document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
-  const k=e.key.toLowerCase();if(dialog.open)return;
+  const k=e.key.toLowerCase();if(dialog.open||guideOpen())return;
   if(!game.open){const home=document.getElementById('home');if(k===' '&&!e.repeat&&!isControl(e.target)&&home.getBoundingClientRect().bottom>Math.min(160,innerHeight*.25)){e.preventDefault();begin()}return}
   if(mapOpen()){if(k==='escape'){e.preventDefault();e.stopPropagation();toggleMap(false)}return}
   if(k==='m'&&!isControl(e.target)){e.preventDefault();if(!e.repeat)toggleMap(true);return}
