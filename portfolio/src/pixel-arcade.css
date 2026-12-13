@@ -112,3 +112,30 @@ html[data-theme=pixel] .arcade-card:focus-visible,html[data-theme=pixel] .arcade
 @media(max-width:360px){html[data-theme=pixel] .hero{--gutter:10px}html[data-theme=pixel] .hero h1{font-size:54px}.arcade-controller{width:54px;left:-2%}.arcade-panel-head h2{font-size:16px;padding:6px}.arcade-panel-controls{gap:3px}#arcade-count{display:none}.arcade-panel-kicker{font-size:7px}.arcade-cards{grid-auto-columns:85%}html[data-theme=pixel] .hero-copy .actions .button{font-size:11px;padding:6px 8px}html[data-theme=pixel] .game-launch{gap:4px}html[data-theme=pixel] .game-launch strong{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.arcade-art{animation:none!important}.arcade-card{transition:none!important}}
 html[data-motion=off] .arcade-art{animation:none!important}
+
+/* Keep the featured collection within reach and carry the palette into the game HUD. */
+@media(min-width:1121px){html[data-theme=pixel] .hero-copy{padding:32px 0 28px}html[data-theme=pixel] .hero h1{font-size:clamp(87px,8.25vw,124px);margin:13px auto 19px}html[data-theme=pixel] .hero-copy .actions{margin-top:15px}html[data-theme=pixel] .github-hero-link,html[data-theme=pixel] .game-launch{margin-top:11px}.arcade-controller{top:23%;left:4%;width:clamp(140px,15.6vw,216px)}.arcade-handheld{top:12%;right:5%}.arcade-cartridge{bottom:15%;right:8%}}
+html[data-theme=pixel] .arcade-card .visual{aspect-ratio:1.42}
+html[data-theme=pixel] footer{color:#26112c}html[data-theme=pixel] footer .footer-brand{color:#26112c}html[data-theme=pixel] .footer-brand span{color:#ffe43f}
+html[data-theme=pixel] #portfolio-game{--g-cream:#fff4bd;--g-ink:#26112c;--g-orange:#ff2b99;--g-yellow:#ffe43f;--g-green:#6909b9;background:#6909b9}
+html[data-theme=pixel] #portfolio-game .game-top,html[data-theme=pixel] #portfolio-game .game-bottom{background:#5b079c;border-color:#e5b9ff7a}
+html[data-theme=pixel] #portfolio-game .game-top-button,html[data-theme=pixel] #portfolio-game .game-jump,html[data-theme=pixel] #portfolio-game .game-dpad button{background:#8224cf;border-color:#f5d9ff8a;color:#fff4bd}
+html[data-theme=pixel] #portfolio-game .game-top-button[aria-expanded=true],html[data-theme=pixel] #portfolio-game .game-top-button.game-exit,html[data-theme=pixel] #portfolio-game .game-dpad button.is-held{background:#ffe43f;color:#26112c;border-color:#26112c}
+html[data-theme=pixel] #portfolio-game .game-world,html[data-theme=pixel] #portfolio-game .game-viewport{background-color:#ffdc1c}
+html[data-theme=pixel] #portfolio-game .game-world{background-image:linear-gradient(#6a3a231f 1px,transparent 1px),linear-gradient(90deg,#6a3a231f 1px,transparent 1px),linear-gradient(#6a3a230c 1px,transparent 1px),linear-gradient(90deg,#6a3a230c 1px,transparent 1px)}
+html[data-theme=pixel] #portfolio-game .game-world-frame,html[data-theme=pixel] #portfolio-game .game-path{border-color:#6909b950;background-color:#fff4bd33}
+html[data-theme=pixel] #portfolio-game .game-world-frame{background-color:transparent}
+html[data-theme=pixel] #portfolio-game .game-world-title,html[data-theme=pixel] #portfolio-game .game-world-title em{color:#6909b980}
+html[data-theme=pixel] #portfolio-game .game-start{border-color:#6909b9;color:#6909b99c}html[data-theme=pixel] #portfolio-game .game-start small{color:#6909b9}
+html[data-theme=pixel] #portfolio-game .game-mini{background:#5b079ce8;border-color:#fff4bd}
+html[data-theme=pixel] #portfolio-game .game-mini-map{background-color:#eec21f;background-image:linear-gradient(#6a3a2328 1px,transparent 1px),linear-gradient(90deg,#6a3a2328 1px,transparent 1px)}
+html[data-theme=pixel] #portfolio-game .game-mini-marker{background:#6a0bb8}
+html[data-theme=pixel] #portfolio-game .game-mini-marker.is-visited{background:#ff2b99}
+html[data-theme=pixel] #portfolio-game .game-mini-marker.is-landmark{background:#fff4bd;border:1px solid #26112c}
+html[data-theme=pixel] #portfolio-game .game-key-line kbd{background:#8120cf;color:#fff4bd}
+html[data-theme=pixel] #portfolio-game .game-station{box-shadow:0 0 0 5px #fff4bd,5px 10px 0 3px #26112c85,0 16px 23px #26112c35;border-color:#26112c}
+html[data-theme=pixel] #portfolio-game .game-station.is-near,html[data-theme=pixel] #portfolio-game .game-station:hover,html[data-theme=pixel] #portfolio-game .game-station:focus-visible{box-shadow:0 0 0 5px #fff4bd,0 0 0 9px #ff2b99,5px 12px 0 3px #26112c80}
+html[data-theme=pixel] #portfolio-game .game-station-index{background:#ff2b99;color:#26112c;border-color:#26112c}
+html[data-theme=pixel] #portfolio-game .game-map-panel{background:#fff4bd;border-color:#26112c}
+html[data-theme=pixel] #portfolio-game .game-destination:hover,html[data-theme=pixel] #portfolio-game .game-destination:focus-visible{background:#f4d2ff;border-color:#6909b9}
+html[data-theme=pixel] #portfolio-game .game-welcome>.ui-icon,html[data-theme=pixel] #portfolio-game .destination-arrow{color:#6909b9}
