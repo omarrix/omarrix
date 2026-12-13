@@ -56,3 +56,6 @@ html[data-motion=on] dialog[open]::backdrop{animation:backdrop-in .3s ease both}
 html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important}
 html[data-motion=off] .motion-arrive{opacity:1;transform:none}html[data-motion=off] #theme-wipe,html[data-motion=off] #scroll-progress{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important}#theme-wipe,#scroll-progress{display:none!important}}
+
+/* Restrained camera movement on the hero art; controls keep their original hit areas. */
+@media(hover:hover) and (pointer:fine){html[data-motion=on] .showcase{perspective:1000px}html[data-motion=on] #orbit{transform:rotateX(var(--camera-x,0deg)) rotateY(var(--camera-y,0deg));transform-origin:center;transition:transform .42s cubic-bezier(.22,1,.36,1)}html[data-motion=on] .stage-aurora{background:radial-gradient(ellipse at var(--spot-x,50%) var(--spot-y,50%),#ffffff45,transparent 54%)}}
