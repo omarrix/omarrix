@@ -9,3 +9,5 @@ prev.addEventListener('click',()=>{current=(current+projects.length-1)%projects.
 })();
 
 (()=>{document.querySelectorAll('[data-retro-icon]').forEach(e=>{if(e.querySelector('.retro-folder'))return;const host=e.querySelector('.retro-pixel-icon,.retro-route-icon')||e.querySelector('span');if(host)host.append(uiIcon(e.dataset.retroIcon))});document.getElementById('retro-boot')?.addEventListener('click',()=>document.getElementById('game-launch').click());})();
+
+document.getElementById('retro-small-play')?.addEventListener('click',()=>document.getElementById('game-launch').click());
