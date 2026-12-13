@@ -188,3 +188,5 @@ html[data-theme=pixel] .record-wall-link{background:#1d2230;border-color:#3d4355
 html[data-theme=sticker] .record-wall-link{border:1px solid #1f3629;background:#fff2d8;color:#23382a;box-shadow:2px 3px 0 #23382a;border-radius:7px}
 @media(max-width:760px){.record-wall-link{min-height:44px;margin:10px 3px 0 0;padding:6px 9px;gap:6px}.record-wall-link>svg:first-child{width:24px;height:24px}.record-wall-link small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.record-wall-link{transition:none}}
+
+.motion-lab-link{display:flex;align-items:center;gap:12px;min-height:64px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:0 0 16px;text-decoration:none}.motion-lab-link>svg:first-child{width:32px;height:32px;flex:none;color:var(--ink)}.motion-lab-link>span{flex:1}.motion-lab-link strong,.motion-lab-link small{display:block}.motion-lab-link small{font-size:12px;opacity:.75;margin-top:4px}.motion-lab-link>svg:last-child{width:20px;height:20px}.motion-lab-link:hover{border-color:currentColor}.motion-lab-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
