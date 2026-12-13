@@ -139,3 +139,7 @@ html[data-theme=pixel] #portfolio-game .game-station-index{background:#ff2b99;co
 html[data-theme=pixel] #portfolio-game .game-map-panel{background:#fff4bd;border-color:#26112c}
 html[data-theme=pixel] #portfolio-game .game-destination:hover,html[data-theme=pixel] #portfolio-game .game-destination:focus-visible{background:#f4d2ff;border-color:#6909b9}
 html[data-theme=pixel] #portfolio-game .game-welcome>.ui-icon,html[data-theme=pixel] #portfolio-game .destination-arrow{color:#6909b9}
+
+/* A deliberate swipe rail, rather than squeezing three cards into a narrow screen. */
+@media(max-width:760px){.arcade-cards{grid-auto-columns:76%;grid-template-columns:none;min-width:0;touch-action:pan-x pan-y;scroll-padding-inline:1px}.arcade-card{min-width:0}.arcade-card .visual{aspect-ratio:1.25}}
+@media(max-width:360px){.arcade-cards{grid-auto-columns:85%}}
