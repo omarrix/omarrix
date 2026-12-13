@@ -111,3 +111,7 @@ html[data-theme=studio] .hero-tool .tool-gpt{background:#fffdf8;border-color:#ff
 /* Claude brand symbol: Simple Icons, icons/claude.svg (Claude trademark of Anthropic). */
 .tool-glyph.tool-claude{background:#FAF9F5;border:1px solid #d5d0c7;color:#D97757}
 .tool-glyph.tool-claude>svg{display:block;width:68%;height:68%;flex:none}
+
+/* Claude Code uses the Claude brand mark plus a terminal cue to distinguish the coding tool. */
+.tool-glyph.tool-claude-code{position:relative}
+.tool-glyph.tool-claude-code>.claude-code-terminal{position:absolute;width:43%;height:43%;right:-3px;bottom:-3px;filter:drop-shadow(0 1px 1px #0003)}
